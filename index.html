@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f291e" />
+  <title>Durak Gee Edition</title>
+  <style>
+    :root {
+      --bg-dark: #091712;
+      --table-bg: radial-gradient(circle at 50% 35%, #174934 0%, #0d2b1f 68%, #071912 100%);
+      --accent: #f5b727;
+      --accent-2: #38bdf8;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --card-w: clamp(54px, 14vw, 84px);
+      --card-h: calc(var(--card-w) * 1.42);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .app {
+      min-height: 100dvh;
+      background: var(--table-bg);
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .brand { font-weight: 800; font-size: clamp(1rem, 4vw, 1.25rem); color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    select, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 11px;
+      min-height: 40px;
+      cursor: pointer;
+    }
+    select { background: #132a21; color: var(--text); }
+    button.primary { background: var(--accent); color: #111827; font-weight: 700; border: none; }
+    button.secondary { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+    button.danger { background: #dc2626; color: #fff; font-weight: 700; border: none; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .xp-box {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+    .xp-bar-wrap {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .xp-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #fb923c); width: 0%; transition: width 0.3s ease; }
+    .opponents {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+    .opp-card {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .opp-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .arena {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .status-line { text-align: center; font-weight: 700; color: #fde68a; font-size: 0.95rem; }
+    .table-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .card {
+      width: var(--card-w);
+      height: var(--card-h);
+      border-radius: 8px;
+      background: #fff;
+      color: #111827;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 5px;
+      font-weight: 800;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .card.red { color: #dc2626; }
+    .card.playable { outline: 2px solid var(--accent); cursor: pointer; }
+    .card.playable:hover { transform: translateY(-6px); }
+    .card-center { text-align: center; font-size: clamp(1.1rem, 4vw, 1.5rem); }
+    .hand-area {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 10px;
+    }
+    .hand-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .action-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .pwa-box {
+      background: rgba(0, 0, 0, 0.32);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    code { color: #93c5fd; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div>
+      <div class="top-bar">
+        <div class="brand">Durak Gee Edition</div>
+        <div class="controls">
+          <select id="playerCount">
+            <option value="2">2 Spieler (1v1)</option>
+            <option value="3" selected>3 Spieler</option>
+            <option value="4">4 Spieler</option>
+            <option value="5">5 Spieler</option>
+            <option value="6">6 Spieler</option>
+          </select>
+          <select id="aiLevel">
+            <option value="locker">Locker</option>
+            <option value="taktiker" selected>Taktiker</option>
+            <option value="grossmeister">Großmeister</option>
+          </select>
+          <button class="primary" id="newGameBtn">Neue Runde</button>
+          <button class="secondary" id="soundBtn">Ton: An</button>
+        </div>
+      </div>
+      <div class="xp-box" style="margin-top: 8px;">
+        <div id="rankSummary">Rang: Neuling · 0 / 30.000 XP (Ziel: ~1.000 Partien)</div>
+        <div class="xp-bar-wrap"><div class="xp-bar" id="xpBar"></div></div>
+      </div>
+    </div>
+
+    <div class="opponents" id="opponents"></div>
+
+    <div class="arena">
+      <div class="status-line" id="statusText">Bereit für Durak Gee Edition</div>
+      <div class="status-line" style="font-size: 0.85rem; color: #cbd5e1;" id="deckInfo"></div>
+      <div class="table-slots" id="tableSlots"></div>
+    </div>
+
+    <div class="hand-area">
+      <div class="hand-cards" id="playerHand"></div>
+      <div class="action-row">
+        <button class="primary" id="endTurnBtn" disabled>Zug beenden</button>
+        <button class="danger" id="takeBtn" disabled>Aufnehmen</button>
+      </div>
+    </div>
+
+    <div class="pwa-box">
+      <strong>Hinweis für GitHub Pages &amp; PWA:</strong> Lege beim Hosten auf GitHub Pages bei Bedarf eine <code>manifest.json</code> (mit <code>"name": "Durak Gee Edition"</code> und <code>"display": "standalone"</code>) sowie einen Service Worker <code>sw.js</code> ab.
+    </div>
+  </div>
+
+  <script>
+    const SUITS = [
+      { id: "hearts", sym: "♥", red: true },
+      { id: "diamonds", sym: "♦", red: true },
+      { id: "clubs", sym: "♣", red: false },
+      { id: "spades", sym: "♠", red: false }
+    ];
+    const RANKS = [
+      { v: 6, label: "6" }, { v: 7, label: "7" }, { v: 8, label: "8" },
+      { v: 9, label: "9" }, { v: 10, label: "10" }, { v: 11, label: "B" },
+      { v: 12, label: "D" }, { v: 13, label: "K" }, { v: 14, label: "A" }
+    ];
+    const RANKS_LIST = [
+      { minXp: 0, name: "Neuling" },
+      { minXp: 2500, name: "Hofspieler" },
+      { minXp: 7000, name: "Straßenspieler" },
+      { minXp: 13000, name: "Stammtisch-Ass" },
+      { minXp: 19000, name: "Taktik-Fuchs" },
+      { minXp: 24000, name: "Kartenhai" },
+      { minXp: 27500, name: "Trumpf-Meister" },
+      { minXp: 30000, name: "Durak-Legende (1.000er Ziel)" }
+    ];
+    const MAX_XP = 30000;
+    const STORAGE_KEY = "durak_gee_edition_save_v1";
+
+    let saveData = loadSave();
+    let soundOn = true;
+    let game = null;
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { xp: 0, gamesPlayed: 0, wins: 0 };
+    }
+
+    function persistSave() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+      } catch (e) {}
+    }
+
+    function playTone(freq = 440, dur = 0.07) {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function createDeck() {
+      const deck = [];
+      for (const s of SUITS) {
+        for (const r of RANKS) {
+          deck.push({ id: s.id + "_" + r.v, suit: s.id, sym: s.sym, red: s.red, rank: r.v, label: r.label });
+        }
+      }
+      return shuffle(deck);
+    }
+
+    function canBeat(atk, def, trump) {
+      if (atk.suit === def.suit) return def.rank > atk.rank;
+      return def.suit === trump;
+    }
+
+    function tableValues() {
+      const vals = new Set();
+      for (const p of game.table) {
+        vals.add(p.attack.rank);
+        if (p.defense) vals.add(p.defense.rank);
+      }
+      return vals;
+    }
+
+    function startNewGame() {
+      const count = Number(document.getElementById("playerCount").value);
+      const aiLevel = document.getElementById("aiLevel").value;
+      const deck = createDeck();
+      const trumpCard = deck[deck.length - 1];
+      const trump = trumpCard.suit;
+
+      const players = [];
+      for (let i = 0; i < count; i++) {
+        players.push({
+          id: i,
+          name: i === 0 ? "Gee (Du)" : "Gegner " + i,
+          isHuman: i === 0,
+          hand: []
+        });
+      }
+      for (let k = 0; k < 6; k++) {
+        for (const p of players) {
+          if (deck.length > 0) p.hand.push(deck.pop());
+        }
+      }
+
+      let attackerIdx = 0;
+      let lowestTrump = 99;
+      players.forEach((p, idx) => {
+        p.hand.forEach(c => {
+          if (c.suit === trump && c.rank < lowestTrump) {
+            lowestTrump = c.rank;
+            attackerIdx = idx;
+          }
+        });
+      });
+
+      const defenderIdx = (attackerIdx + 1) % count;
+      game = {
+        count,
+        aiLevel,
+        deck,
+        trumpCard,
+        trump,
+        players,
+        attackerIdx,
+        defenderIdx,
+        table: [],
+        firstRoundEmptyBito: true,
+        phase: "attack",
+        finished: false
+      };
+      render();
+      runAiIfNeeded();
+    }
+
+    function maxAttackCards() {
+      const defHandLen = game.players[game.defenderIdx].hand.length;
+      const limitByRound = game.firstRoundEmptyBito ? 5 : 6;
+      return Math.min(limitByRound, defHandLen);
+    }
+
+    function openAttacksCount() {
+      return game.table.filter(p => !p.defense).length;
+    }
+
+    function attackWithCard(playerIdx, cardId) {
+      if (game.finished || game.table.length >= maxAttackCards()) return false;
+      const p = game.players[playerIdx];
+      const idx = p.hand.findIndex(c => c.id === cardId);
+      if (idx === -1) return false;
+
+      if (game.table.length > 0) {
+        const vals = tableValues();
+        if (!vals.has(p.hand[idx].rank)) return false;
+      }
+
+      const [card] = p.hand.splice(idx, 1);
+      game.table.push({ attack: card, defense: null });
+      playTone(520, 0.06);
+      checkEliminations();
+      if (!game.finished) runAiIfNeeded();
+      else render();
+      return true;
+    }
+
+    function defendWithCard(playerIdx, cardId) {
+      if (game.finished || playerIdx !== game.defenderIdx) return false;
+      const openIdx = game.table.findIndex(p => !p.defense);
+      if (openIdx === -1) return false;
+      const p = game.players[playerIdx];
+      const idx = p.hand.findIndex(c => c.id === cardId);
+      if (idx === -1) return false;
+
+      const card = p.hand[idx];
+      if (!canBeat(game.table[openIdx].attack, card, game.trump)) return false;
+
+      p.hand.splice(idx, 1);
+      game.table[openIdx].defense = card;
+      playTone(660, 0.07);
+      checkEliminations();
+      if (!game.finished) runAiIfNeeded();
+      else render();
+      return true;
+    }
+
+    function endAttackRound(defendedSuccess) {
+      if (game.finished) return;
+      if (defendedSuccess) {
+        game.firstRoundEmptyBito = false;
+        game.table = [];
+        drawInOrder(true);
+        game.attackerIdx = nextActiveIdx(game.defenderIdx);
+      } else {
+        const def = game.players[game.defenderIdx];
+        for (const pair of game.table) {
+          def.hand.push(pair.attack);
+          if (pair.defense) def.hand.push(pair.defense);
+        }
+        game.table = [];
+        drawInOrder(false);
+        game.attackerIdx = nextActiveIdx(game.defenderIdx);
+      }
+      game.defenderIdx = nextActiveIdx(game.attackerIdx);
+      checkEliminations();
+      render();
+      runAiIfNeeded();
+    }
+
+    function nextActiveIdx(fromIdx) {
+      for (let step = 1; step <= game.count; step++) {
+        const cand = (fromIdx + step) % game.count;
+        if (game.players[cand].hand.length > 0 || game.deck.length > 0) return cand;
+      }
+      return 0;
+    }
+
+    function drawInOrder(defenderAlsoDraws) {
+      const order = [];
+      order.push(game.attackerIdx);
+      const coAttacker = nextActiveIdx(game.attackerIdx);
+      if (coAttacker !== game.defenderIdx && !order.includes(coAttacker)) order.push(coAttacker);
+      if (defenderAlsoDraws && !order.includes(game.defenderIdx)) order.push(game.defenderIdx);
+
+      for (const idx of order) {
+        const p = game.players[idx];
+        while (p.hand.length < 6 && game.deck.length > 0) {
+          p.hand.push(game.deck.pop());
+        }
+      }
+    }
+
+    function checkEliminations() {
+      if (game.deck.length > 0) return;
+      const activeWithCards = game.players.filter(p => p.hand.length > 0);
+      if (activeWithCards.length <= 1) {
+        game.finished = true;
+        const durak = activeWithCards[0] || game.players[game.defenderIdx];
+        const humanWon = durak && !durak.isHuman;
+        const mult = game.aiLevel === "grossmeister" ? 36 : game.aiLevel === "taktiker" ? 28 : 22;
+        const gained = humanWon ? mult : Math.round(mult * 0.45);
+        saveData.gamesPlayed += 1;
+        if (humanWon) saveData.wins += 1;
+        saveData.xp = Math.min(MAX_XP, saveData.xp + gained);
+        persistSave();
+        game.endMessage = (humanWon ? "Sieg! +" + gained + " XP · " : "Runde beendet. +" + gained + " XP · ") +
+          (durak ? durak.name + " ist Durak." : "");
+      }
+    }
+
+    function runAiIfNeeded() {
+      if (!game || game.finished) return;
+      setTimeout(() => {
+        if (!game || game.finished) return;
+        const def = game.players[game.defenderIdx];
+        const openPair = game.table.find(p => !p.defense);
+
+        if (!def.isHuman && openPair) {
+          const valid = def.hand
+            .filter(c => canBeat(openPair.attack, c, game.trump))
+            .sort((a, b) => {
+              const aTr = a.suit === game.trump ? 1 : 0;
+              const bTr = b.suit === game.trump ? 1 : 0;
+              if (aTr !== bTr) return aTr - bTr;
+              return a.rank - b.rank;
+            });
+          const tooCostly = game.aiLevel !== "locker" && valid[0] && valid[0].suit === game.trump && valid[0].rank >= 12 && game.deck.length > 4;
+          if (valid.length > 0 && !tooCostly) {
+            defendWithCard(def.id, valid[0].id);
+          } else {
+            endAttackRound(false);
+          }
+          return;
+        }
+
+        const atk = game.players[game.attackerIdx];
+        if (!atk.isHuman && !openPair) {
+          if (game.table.length > 0 && (game.table.length >= maxAttackCards() || game.aiLevel === "locker")) {
+            endAttackRound(true);
+            return;
+          }
+          const vals = tableValues();
+          const candidates = atk.hand
+            .filter(c => game.table.length === 0 || vals.has(c.rank))
+            .sort((a, b) => {
+              const aTr = a.suit === game.trump ? 1 : 0;
+              const bTr = b.suit === game.trump ? 1 : 0;
+              if (aTr !== bTr) return aTr - bTr;
+              return a.rank - b.rank;
+            });
+          const safe = game.aiLevel === "locker"
+            ? candidates[0]
+            : candidates.find(c => c.suit !== game.trump || game.deck.length === 0 || game.table.length === 0);
+
+          if (safe && game.table.length < maxAttackCards()) {
+            attackWithCard(atk.id, safe.id);
+          } else if (game.table.length > 0) {
+            endAttackRound(true);
+          }
+        }
+      }, 260);
+    }
+
+    function getRankName(xp) {
+      let current = RANKS_LIST[0].name;
+      for (const r of RANKS_LIST) {
+        if (xp >= r.minXp) current = r.name;
+      }
+      return current;
+    }
+
+    function render() {
+      const rankName = getRankName(saveData.xp);
+      const pct = Math.min(100, (saveData.xp / MAX_XP) * 100);
+      document.getElementById("rankSummary").textContent =
+        "Rang: " + rankName + " · " + saveData.xp + " / " + MAX_XP + " XP · Siege: " + saveData.wins + "/" + saveData.gamesPlayed;
+      document.getElementById("xpBar").style.width = pct + "%";
+
+      const oppEl = document.getElementById("opponents");
+      oppEl.innerHTML = "";
+      if (!game) return;
+
+      game.players.filter(p => !p.isHuman).forEach(p => {
+        const div = document.createElement("div");
+        div.className = "opp-card" + (p.id === game.attackerIdx || p.id === game.defenderIdx ? " active" : "");
+        const role = p.id === game.defenderIdx ? " (Verteidigt)" : p.id === game.attackerIdx ? " (Greift an)" : "";
+        div.innerHTML = "<strong>" + p.name + "</strong>" + role + "<br>Karten: " + p.hand.length;
+        oppEl.appendChild(div);
+      });
+
+      document.getElementById("deckInfo").textContent =
+        "Trumpf: " + game.trumpCard.sym + " (" + game.trumpCard.label + ") · Stapel: " + game.deck.length +
+        " · Limit: " + maxAttackCards() + " Karten";
+
+      const openPair = game.table.find(p => !p.defense);
+      if (game.finished) {
+        document.getElementById("statusText").textContent = game.endMessage;
+      } else if (game.defenderIdx === 0 && openPair) {
+        document.getElementById("statusText").textContent = "Du verteidigst gegen " + openPair.attack.label + openPair.attack.sym;
+      } else if (game.attackerIdx === 0 || (game.table.length > 0 && game.defenderIdx !== 0)) {
+        document.getElementById("statusText").textContent = "Am Zug: Angreifen / Nachlegen";
+      } else {
+        document.getElementById("statusText").textContent = "Gegner am Zug...";
+      }
+
+      const slots = document.getElementById("tableSlots");
+      slots.innerHTML = "";
+      game.table.forEach(pair => {
+        const box = document.createElement("div");
+        box.className = "pair";
+        box.appendChild(makeCardEl(pair.attack, false));
+        if (pair.defense) box.appendChild(makeCardEl(pair.defense, false));
+        slots.appendChild(box);
+      });
+
+      const human = game.players[0];
+      const handEl = document.getElementById("playerHand");
+      handEl.innerHTML = "";
+      const vals = tableValues();
+
+      human.hand.forEach(card => {
+        let playable = false;
+        if (!game.finished) {
+          if (game.defenderIdx === 0 && openPair) {
+            playable = canBeat(openPair.attack, card, game.trump);
+          } else if ((game.attackerIdx === 0 || (game.table.length > 0 && game.defenderIdx !== 0)) && game.table.length < maxAttackCards()) {
+            playable = game.table.length === 0 || vals.has(card.rank);
+          }
+        }
+        const el = makeCardEl(card, playable);
+        if (playable) {
+          el.addEventListener("click", () => {
+            if (game.defenderIdx === 0 && openPair) {
+              defendWithCard(0, card.id);
+            } else {
+              attackWithCard(0, card.id);
+            }
+          });
+        }
+        handEl.appendChild(el);
+      });
+
+      const canEndAttack = !game.finished && game.table.length > 0 && !openPair &&
+        (game.attackerIdx === 0 || game.defenderIdx !== 0);
+      const canTake = !game.finished && game.defenderIdx === 0 && Boolean(openPair);
+      document.getElementById("endTurnBtn").disabled = !canEndAttack;
+      document.getElementById("takeBtn").disabled = !canTake;
+    }
+
+    function makeCardEl(card, playable) {
+      const div = document.createElement("div");
+      div.className = "card" + (card.red ? " red" : "") + (playable ? " playable" : "");
+      div.innerHTML = "<span>" + card.label + card.sym + "</span><span class=\"card-center\">" + card.sym + "</span><span>" + card.label + card.sym + "</span>";
+      return div;
+    }
+
+    document.getElementById("newGameBtn").addEventListener("click", startNewGame);
+    document.getElementById("endTurnBtn").addEventListener("click", () => endAttackRound(true));
+    document.getElementById("takeBtn").addEventListener("click", () => endAttackRound(false));
+    document.getElementById("soundBtn").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = "Ton: " + (soundOn ? "An" : "Aus");
+    });
+
+    startNewGame();
+  </script>
+</body>
+</html>
