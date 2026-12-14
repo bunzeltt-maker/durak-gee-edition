@@ -2,620 +2,2878 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f291e" />
-  <title>Durak Gee Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DURAK GEE EDITION — Podkidnoy High-End Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME DEFINITIONS (5 TABLES + 5 CARD BACKS)
+       ========================================================================== */
     :root {
-      --bg-dark: #091712;
-      --table-bg: radial-gradient(circle at 50% 35%, #174934 0%, #0d2b1f 68%, #071912 100%);
-      --accent: #f5b727;
-      --accent-2: #38bdf8;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --card-w: clamp(54px, 14vw, 84px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --table-bg: radial-gradient(circle at 50% 42%, #19593e 0%, #0e3826 58%, #061b12 100%);
+      --table-border: #3a7d5c;
+      --table-accent: #eab308;
+      --panel-bg: rgba(8, 22, 16, 0.86);
+      --panel-border: rgba(234, 179, 8, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --card-w: clamp(54px, 14.5vw, 76px);
       --card-h: calc(var(--card-w) * 1.42);
+      --hand-card-w: clamp(64px, 17.5vw, 90px);
+      --hand-card-h: calc(var(--hand-card-w) * 1.42);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+
+    /* Table Themes */
+    body[data-table="green"] {
+      --table-bg: radial-gradient(circle at 50% 42%, #1c6345 0%, #0e3a27 58%, #061b12 100%);
+      --table-border: #2e7d5b;
+      --panel-bg: rgba(7, 24, 17, 0.88);
+    }
+    body[data-table="mahogany"] {
+      --table-bg: radial-gradient(circle at 50% 42%, #5c2718 0%, #38150c 60%, #1c0904 100%);
+      --table-border: #9a4c32;
+      --panel-bg: rgba(34, 12, 7, 0.9);
+    }
+    body[data-table="midnight"] {
+      --table-bg: radial-gradient(circle at 50% 42%, #1e3a5f 0%, #0f1f38 60%, #060d1a 100%);
+      --table-border: #3b6ca8;
+      --panel-bg: rgba(9, 19, 36, 0.9);
+    }
+    body[data-table="crimson"] {
+      --table-bg: radial-gradient(circle at 50% 42%, #6b1426 0%, #3d0914 60%, #1c0308 100%);
+      --table-border: #b82946;
+      --panel-bg: rgba(36, 6, 13, 0.9);
+    }
+    body[data-table="onyx"] {
+      --table-bg: radial-gradient(circle at 50% 42%, #292524 0%, #141211 60%, #050505 100%);
+      --table-border: #d97706;
+      --panel-bg: rgba(14, 13, 12, 0.92);
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT (100dvh MOBILE-FIRST)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      min-height: 100dvh;
-      background: var(--bg-dark);
-      color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
-    .app {
-      min-height: 100dvh;
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #06130d;
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 620px;
+      margin: 0 auto;
       background: var(--table-bg);
-      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      max-width: 720px;
-      margin: 0 auto;
+      overflow: hidden;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
     }
+
+    /* Subtle Felt / Table Vignette */
+    #app::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       SCREENS & NAVIGATION
+       ========================================================================== */
+    .screen {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      padding: calc(12px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
+      overflow-y: auto;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    /* Top Utility Bar */
     .top-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 10px 12px;
+      z-index: 20;
+      flex-shrink: 0;
     }
-    .brand { font-weight: 800; font-size: clamp(1rem, 4vw, 1.25rem); color: var(--accent); }
-    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    select, button {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 8px 11px;
-      min-height: 40px;
-      cursor: pointer;
-    }
-    select { background: #132a21; color: var(--text); }
-    button.primary { background: var(--accent); color: #111827; font-weight: 700; border: none; }
-    button.secondary { background: rgba(255, 255, 255, 0.12); color: var(--text); }
-    button.danger { background: #dc2626; color: #fff; font-weight: 700; border: none; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .xp-box {
-      background: rgba(0, 0, 0, 0.3);
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
     }
-    .xp-bar-wrap {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.14);
+    .icon-btn:hover {
+      border-color: var(--table-accent);
+      background: rgba(234, 179, 8, 0.16);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      font-size: 12px;
+      font-weight: 600;
+      color: #fde68a;
     }
-    .xp-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #fb923c); width: 0%; transition: width 0.3s ease; }
-    .opponents {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 8px;
-    }
-    .opp-card {
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 8px;
+
+    /* ==========================================================================
+       MAIN MENU STYLING
+       ========================================================================== */
+    .hero-header {
       text-align: center;
-      font-size: 0.85rem;
+      margin: 8px 0 12px;
     }
-    .opp-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .arena {
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px dashed rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      padding: 12px;
-      min-height: 170px;
+    .hero-suits {
+      font-size: 18px;
+      letter-spacing: 8px;
+      color: #eab308;
+      margin-bottom: 2px;
+      opacity: 0.9;
+    }
+    .hero-title {
+      font-size: clamp(28px, 8vw, 40px);
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: linear-gradient(180deg, #fef08a 0%, #eab308 55%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.6));
+    }
+    .hero-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .glass-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #eab308;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .segmented-row {
+      display: grid;
+      gap: 6px;
+    }
+    .cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .seg-btn {
+      padding: 9px 6px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
     }
-    .status-line { text-align: center; font-weight: 700; color: #fde68a; font-size: 0.95rem; }
-    .table-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .pair {
+    .seg-btn .sub {
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.78;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.28), rgba(180, 83, 9, 0.32));
+      border-color: #eab308;
+      color: #fef08a;
+      box-shadow: 0 0 15px rgba(234, 179, 8, 0.22);
+    }
+
+    .primary-cta {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 50%, #ca8a04 100%);
+      color: #141005;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sec-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 6px;
-      border-radius: 10px;
     }
-    .card {
+    .sec-btn span.ico {
+      font-size: 17px;
+    }
+
+    /* Rank Progress Strip */
+    .rank-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rank-crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eab308, #92400e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #eab308, #fde047);
+      transition: width 0.5s ease;
+    }
+
+    /* ==========================================================================
+       GAME TABLE SCREEN (PORTRAIT OPTIMIZED)
+       ========================================================================== */
+    #game-screen {
+      padding: calc(8px + var(--safe-top)) 10px calc(10px + var(--safe-bottom));
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Opponents Bar at Top */
+    .opponents-zone {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(4px, 1.8vw, 10px);
+      flex-wrap: nowrap;
+      padding: 4px 2px;
+      min-height: 78px;
+      z-index: 15;
+    }
+
+    .opp-seat {
+      position: relative;
+      flex: 1;
+      max-width: 108px;
+      min-width: 0;
+      background: rgba(0, 0, 0, 0.44);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 6px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .opp-seat.is-attacker {
+      border-color: #f59e0b;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }
+    .opp-seat.is-defender {
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+    .opp-seat.is-finished {
+      opacity: 0.55;
+      border-color: #22c55e;
+    }
+
+    .opp-avatar-wrap {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      background: #1e293b;
+      border: 2px solid #64748b;
+    }
+    .team-ring-0 { border-color: #eab308 !important; box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.3); }
+    .team-ring-1 { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3); }
+    .team-ring-2 { border-color: #f43f5e !important; box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.3); }
+
+    .opp-card-count {
+      position: absolute;
+      right: -7px;
+      bottom: -3px;
+      background: #0f172a;
+      border: 1px solid #eab308;
+      color: #fef08a;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .opp-name {
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .opp-role {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 6px;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .role-atk { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+    .role-def { background: rgba(56, 189, 248, 0.25); color: #7dd3fc; }
+    .role-co { background: rgba(168, 85, 247, 0.25); color: #d8b4fe; }
+    .role-out { background: rgba(34, 197, 94, 0.25); color: #86efac; }
+    .role-wait { background: rgba(255, 255, 255, 0.08); color: #94a3b8; }
+
+    /* KI Reaction Speech Bubble */
+    .speech-bubble {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #fffbeb;
+      color: #1e293b;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .speech-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      margin-left: -4px;
+      border-width: 0 4px 4px;
+      border-style: solid;
+      border-color: transparent transparent #fffbeb;
+    }
+
+    /* Center Arena: Deck, Trump, Bito & 6 Battle Slots */
+    .center-arena {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      z-index: 10;
+    }
+
+    .table-meta-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    /* Deck + Sideways Trump Card */
+    .deck-cluster {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: calc(var(--card-h) * 0.86);
+      min-width: 96px;
+    }
+
+    .trump-indicator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .deck-stack {
+      position: relative;
+      width: calc(var(--card-w) * 0.78);
+      height: calc(var(--card-h) * 0.78);
+      z-index: 3;
+    }
+    .trump-under-card {
+      position: absolute;
+      left: calc(var(--card-w) * 0.34);
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      width: calc(var(--card-w) * 0.76);
+      height: calc(var(--card-h) * 0.76);
+      z-index: 2;
+      transition: opacity 0.3s;
+    }
+    .deck-counter-pill {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .bito-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, 0.36);
+      padding: 5px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Status Banner */
+    .status-banner {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.56);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      max-width: 94%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 6 Battle Slots Grid */
+    .battle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: clamp(6px, 2vw, 12px);
+      width: 100%;
+      max-width: 390px;
+      padding: 4px 8px;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .battle-slot {
+      position: relative;
       width: var(--card-w);
       height: var(--card-h);
-      border-radius: 8px;
-      background: #fff;
-      color: #111827;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .battle-slot.open-attack {
+      border-color: rgba(250, 204, 21, 0.75);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.28);
+      cursor: pointer;
+    }
+    .battle-slot.selected-target {
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+      transform: scale(1.04);
+    }
+
+    .slot-attack-card {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+    .slot-defend-card {
+      position: absolute;
+      inset: 0;
+      transform: translate(11px, 11px) rotate(7deg);
+      z-index: 3;
+    }
+
+    /* ==========================================================================
+       PLAYER HAND FAN & ACTION BAR
+       ========================================================================== */
+    .player-zone {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .player-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .hand-fan {
+      position: relative;
+      width: 100%;
+      height: calc(var(--hand-card-h) + 18px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .hand-card-wrap {
+      position: absolute;
+      bottom: 4px;
+      width: var(--hand-card-w);
+      height: var(--hand-card-h);
+      transform-origin: 50% 135%;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s;
+      cursor: pointer;
+    }
+
+    .hand-card-wrap.playable .playing-card {
+      box-shadow: 0 0 0 2px #facc15, 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+    .hand-card-wrap.dimmed {
+      filter: brightness(0.76);
+    }
+    .hand-card-wrap.selected {
+      z-index: 60 !important;
+    }
+
+    .action-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .action-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .btn-bito {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+    }
+    .btn-take {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+    .btn-pass {
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       SVG VECTOR PLAYING CARDS & 5 CARD BACK DESIGNS
+       ========================================================================== */
+    .playing-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      background: linear-gradient(165deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 5px;
-      font-weight: 800;
-      user-select: none;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-      transition: transform 0.15s ease;
     }
-    .card.red { color: #dc2626; }
-    .card.playable { outline: 2px solid var(--accent); cursor: pointer; }
-    .card.playable:hover { transform: translateY(-6px); }
-    .card-center { text-align: center; font-size: clamp(1.1rem, 4vw, 1.5rem); }
-    .hand-area {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 10px;
-    }
-    .hand-cards {
+    .playing-card.red { color: #dc2626; }
+    .playing-card.black { color: #0f172a; }
+
+    .card-corner {
+      position: absolute;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      font-weight: 800;
+      font-size: clamp(12px, 3.2vw, 16px);
+      padding: 4px 5px;
+      z-index: 2;
+    }
+    .card-corner.top-left { top: 0; left: 0; }
+    .card-corner.bottom-right { bottom: 0; right: 0; transform: rotate(180deg); }
+    .card-corner .suit-mini { font-size: clamp(10px, 2.7vw, 13px); margin-top: 1px; }
+
+    .card-center-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 6px;
+      pointer-events: none;
+    }
+    .card-center-art svg {
+      width: 68%;
+      height: 68%;
+    }
+
+    /* Card Back Base + 5 Unlockable Styles */
+    .card-back {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      border: 2px solid #f8fafc;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-back::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .back-blue {
+      background: repeating-linear-gradient(45deg, #1d4ed8 0, #1d4ed8 5px, #1e3a8a 5px, #1e3a8a 10px);
+    }
+    .back-crimson {
+      background: radial-gradient(circle, #dc2626 20%, #7f1d1d 90%);
+      border-color: #fde047;
+    }
+    .back-emerald {
+      background: repeating-linear-gradient(-45deg, #059669 0, #059669 6px, #064e3b 6px, #064e3b 12px);
+      border-color: #a7f3d0;
+    }
+    .back-cyber {
+      background: linear-gradient(135deg, #090d16 0%, #311042 50%, #0e7490 100%);
+      border-color: #22d3ee;
+    }
+    .back-tsar {
+      background: radial-gradient(circle at 50% 50%, #facc15 0%, #b45309 48%, #291503 100%);
+      border-color: #fef08a;
+    }
+
+    /* Hardware-accelerated Flying Card Layer */
+    #fly-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 120;
+    }
+    .flying-card {
+      position: fixed;
+      width: var(--card-w);
+      height: var(--card-h);
+      will-change: transform, opacity;
+      transition: transform 0.34s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.25s ease;
+    }
+
+    /* ==========================================================================
+       MODALS, TUTORIAL SPOTLIGHT & OVERLAYS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 5, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: #0b1d15;
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .rule-item {
       margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #e2e8f0;
     }
-    .action-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .pwa-box {
-      background: rgba(0, 0, 0, 0.32);
+    .rule-item strong {
+      color: #facc15;
+    }
+
+    /* Unlock Grid */
+    .unlock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .unlock-card {
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .unlock-card.equipped {
+      border-color: #eab308;
+      background: rgba(234, 179, 8, 0.14);
+    }
+    .unlock-card.locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Interactive Tutorial Spotlight Banner */
+    #tutorial-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      display: none;
+    }
+    #tutorial-overlay.active {
+      display: block;
+    }
+    .tut-card {
+      position: fixed;
+      top: calc(88px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(10, 25, 18, 0.96);
+      border: 2px solid #facc15;
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
+      pointer-events: auto;
+    }
+    .tut-spotlight {
+      box-shadow: 0 0 0 4px #facc15, 0 0 28px rgba(250, 204, 21, 0.85) !important;
+      border-radius: 14px;
+      position: relative;
+      z-index: 96 !important;
+    }
+
+    /* Stat Rows */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.05);
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
+      padding: 10px;
+      text-align: center;
     }
-    code { color: #93c5fd; word-break: break-all; }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fde047;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .code-box {
+      background: #040b08;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #a7f3d0;
+      max-height: 110px;
+      overflow: auto;
+      white-space: pre-wrap;
+      margin: 6px 0;
+    }
   </style>
 </head>
-<body>
-  <div class="app">
-    <div>
+<body data-table="green">
+  <div id="app">
+    <!-- ======================================================================
+         1. MAIN MENU SCREEN
+         ====================================================================== -->
+    <section id="menu-screen" class="screen active">
       <div class="top-bar">
-        <div class="brand">Durak Gee Edition</div>
-        <div class="controls">
-          <select id="playerCount">
-            <option value="2">2 Spieler (1v1)</option>
-            <option value="3" selected>3 Spieler</option>
-            <option value="4">4 Spieler</option>
-            <option value="5">5 Spieler</option>
-            <option value="6">6 Spieler</option>
-          </select>
-          <select id="aiLevel">
-            <option value="locker">Locker</option>
-            <option value="taktiker" selected>Taktiker</option>
-            <option value="grossmeister">Großmeister</option>
-          </select>
-          <button class="primary" id="newGameBtn">Neue Runde</button>
-          <button class="secondary" id="soundBtn">Ton: An</button>
+        <div class="pill-badge" id="menu-rank-pill">👑 Neuling • 0 XP</div>
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" id="btn-sound-menu" title="Ton an/aus">🔊</button>
+          <button class="icon-btn" id="btn-rules-menu" title="Spielregeln">?</button>
         </div>
       </div>
-      <div class="xp-box" style="margin-top: 8px;">
-        <div id="rankSummary">Rang: Neuling · 0 / 30.000 XP (Ziel: ~1.000 Partien)</div>
-        <div class="xp-bar-wrap"><div class="xp-bar" id="xpBar"></div></div>
+
+      <div class="hero-header">
+        <div class="hero-suits">♠ ♥ ♣ ♦</div>
+        <h1 class="hero-title font-display">DURAK GEE EDITION</h1>
+        <div class="hero-sub">Klassisches Podkidnoy • 36er-Blatt</div>
+      </div>
+
+      <!-- Rank Progress Overview -->
+      <div class="glass-card">
+        <div class="rank-strip">
+          <div class="rank-crest" id="menu-rank-icon">🎴</div>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+              <span id="menu-rank-name">Neuling</span>
+              <span id="menu-rank-xp" style="color:#fde047;">0 / 100 XP</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="menu-rank-bar" style="width:0%"></div>
+            </div>
+            <div style="font-size:10px; color:#94a3b8; margin-top:4px;" id="menu-next-unlock">Nächste Freischaltung bei 100 XP</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player Count Selection (2 to 6) -->
+      <div class="glass-card">
+        <div class="section-label">
+          <span>Spieleranzahl am Tisch</span>
+          <span id="deck-note" style="font-size:10px; color:#94a3b8; text-transform:none;">36 Karten mit Stapel</span>
+        </div>
+        <div class="segmented-row cols-5" id="player-count-row">
+          <button class="seg-btn active" data-count="2"><span>2</span><span class="sub">1vs1</span></button>
+          <button class="seg-btn" data-count="3"><span>3</span><span class="sub">Solo</span></button>
+          <button class="seg-btn" data-count="4"><span>4</span><span class="sub">Solo/2v2</span></button>
+          <button class="seg-btn" data-count="5"><span>5</span><span class="sub">Solo</span></button>
+          <button class="seg-btn" data-count="6"><span>6</span><span class="sub">36er-Deal</span></button>
+        </div>
+
+        <!-- Dynamic Mode Selector (for 4 and 6 players) -->
+        <div id="team-mode-wrap" style="margin-top:10px; display:none;">
+          <div class="section-label"><span>Team- & Sitzordnung</span></div>
+          <div class="segmented-row cols-3" id="team-mode-row"></div>
+        </div>
+      </div>
+
+      <!-- AI Difficulty Selection -->
+      <div class="glass-card">
+        <div class="section-label">
+          <span>KI-Stärke (100% Fair, kein Schummeln)</span>
+        </div>
+        <div class="segmented-row cols-3" id="ai-level-row">
+          <button class="seg-btn" data-ai="1">
+            <span>Locker</span>
+            <span class="sub">Einsteiger</span>
+          </button>
+          <button class="seg-btn active" data-ai="2">
+            <span>Taktiker</span>
+            <span class="sub">Spart Trümpfe</span>
+          </button>
+          <button class="seg-btn" data-ai="3">
+            <span>Großmeister</span>
+            <span class="sub">Zählt 36 Karten</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Start Button -->
+      <button class="primary-cta" id="btn-start-game">
+        <span>♠</span> <span>PARTIE STARTEN</span>
+      </button>
+
+      <!-- Secondary Navigation -->
+      <div class="secondary-grid">
+        <button class="sec-btn" id="btn-start-tutorial">
+          <span class="ico">🎓</span>
+          <span>Tutorial</span>
+        </button>
+        <button class="sec-btn" id="btn-open-design">
+          <span class="ico">🎨</span>
+          <span>Tisch & Karten</span>
+        </button>
+        <button class="sec-btn" id="btn-open-stats">
+          <span class="ico">📊</span>
+          <span>Statistik & App</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. GAME TABLE SCREEN
+         ====================================================================== -->
+    <section id="game-screen" class="screen">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <button class="icon-btn" id="btn-back-menu" title="Zurück zum Menü">←</button>
+        <div class="pill-badge" id="game-mode-badge">1vs1 • Taktiker</div>
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" id="btn-sound-game" title="Ton an/aus">🔊</button>
+          <button class="icon-btn" id="btn-rules-game" title="Regeln">?</button>
+        </div>
+      </div>
+
+      <!-- Opponents Seat Strip -->
+      <div class="opponents-zone" id="opponents-zone"></div>
+
+      <!-- Center Table: Deck, Trump, Status & 6 Battle Slots -->
+      <div class="center-arena">
+        <div class="table-meta-row">
+          <!-- Deck + Sideways Trump Card -->
+          <div class="deck-cluster" id="deck-cluster">
+            <div class="deck-stack" id="deck-stack">
+              <div class="card-back back-blue" id="deck-back-visual"></div>
+              <div class="deck-counter-pill" id="deck-count-text">24</div>
+            </div>
+            <div class="trump-under-card" id="trump-under-card"></div>
+          </div>
+
+          <div class="trump-indicator-badge" id="trump-badge">
+            <span>Trumpf:</span>
+            <span id="trump-suit-icon" style="font-size:16px;">♠</span>
+          </div>
+
+          <div class="bito-cluster" id="bito-cluster">
+            <span>Bito:</span>
+            <strong id="bito-count" style="color:#f8fafc;">0</strong>
+          </div>
+        </div>
+
+        <div class="status-banner" id="status-banner">Runde wird vorbereitet…</div>
+
+        <!-- 6 Battle Slots -->
+        <div class="battle-grid" id="battle-grid"></div>
+      </div>
+
+      <!-- Bottom Player Zone -->
+      <div class="player-zone" id="player-zone">
+        <div class="player-meta">
+          <span id="player-role-label" style="font-weight:700; color:#fde047;">Du</span>
+          <span id="round-limit-label">Max. 5 Karten (Runde 1)</span>
+        </div>
+
+        <div class="hand-fan" id="player-hand-fan"></div>
+
+        <div class="action-bar" id="action-bar">
+          <button class="action-btn btn-bito" id="btn-primary-action" disabled>Bito (Fertig)</button>
+          <button class="action-btn btn-take" id="btn-secondary-action" disabled>Aufnehmen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flying Cards Layer -->
+    <div id="fly-layer"></div>
+
+    <!-- ======================================================================
+         3. INTERACTIVE TUTORIAL OVERLAY
+         ====================================================================== -->
+    <div id="tutorial-overlay">
+      <div class="tut-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:11px; font-weight:800; color:#facc15; text-transform:uppercase;" id="tut-step-tag">Schritt 1 / 5</span>
+          <button id="btn-exit-tutorial" style="background:rgba(255,255,255,0.12); color:#fff; border-radius:8px; padding:3px 8px; font-size:11px;">Beenden ✕</button>
+        </div>
+        <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:4px;" id="tut-title">Trumpf erkennen</div>
+        <div style="font-size:12px; line-height:1.45; color:#cbd5e1; margin-bottom:10px;" id="tut-desc"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button id="btn-tut-next" style="background:#facc15; color:#141005; font-weight:800; font-size:12px; padding:7px 14px; border-radius:10px;">Weiter →</button>
+        </div>
       </div>
     </div>
 
-    <div class="opponents" id="opponents"></div>
-
-    <div class="arena">
-      <div class="status-line" id="statusText">Bereit für Durak Gee Edition</div>
-      <div class="status-line" style="font-size: 0.85rem; color: #cbd5e1;" id="deckInfo"></div>
-      <div class="table-slots" id="tableSlots"></div>
-    </div>
-
-    <div class="hand-area">
-      <div class="hand-cards" id="playerHand"></div>
-      <div class="action-row">
-        <button class="primary" id="endTurnBtn" disabled>Zug beenden</button>
-        <button class="danger" id="takeBtn" disabled>Aufnehmen</button>
+    <!-- ======================================================================
+         4. MODALS (RULES, DESIGN UNLOCKS, STATS/PWA, ROUND RESULT)
+         ====================================================================== -->
+    <!-- Rules Modal -->
+    <div class="modal-backdrop" id="modal-rules">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span class="modal-title">📜 Regeln: Podkidnoy Durak</span>
+          <button class="icon-btn" data-close="modal-rules">✕</button>
+        </div>
+        <div class="rule-item"><strong>1. Ziel des Spiels:</strong> Werde alle deine Handkarten los. Der letzte Spieler, der am Ende noch Karten auf der Hand hält, ist der <em>Durak</em> (Verlierer).</div>
+        <div class="rule-item"><strong>2. Klassisch ohne Schieben:</strong> In dieser Edition wird strikt nach <em>Podkidnoy</em>-Regeln gespielt – Karten können <strong>nicht</strong> an den nächsten Spieler weitergeschoben werden.</div>
+        <div class="rule-item"><strong>3. Start & Trumpf:</strong> Es wird mit 36 Karten (6 bis Ass) gespielt. Die unterste Karte liegt offen als Trumpffarbe. Wer den niedrigsten Trumpf hält, beginnt.</div>
+        <div class="rule-item"><strong>4. Angriff & Nachbar-Regel:</strong> Der Angreifer spielt eine Karte gegen seinen linken Nachbarn (Verteidiger). Nachlegen (nur bereits liegende Zahlenwerte) dürfen ausschließlich die <strong>direkten aktiven Nachbarn</strong> links und rechts vom Verteidiger – im Team-Modus <strong>niemals</strong> der eigene Teampartner!</div>
+        <div class="rule-item"><strong>5. 5-Karten-Limit in Runde 1:</strong> Solange der Ablagestapel (<em>Bito</em>) noch leer ist (vor der ersten erfolgreichen Abwehr), dürfen maximal <strong>5 Karten</strong> angegriffen werden. Danach maximal <strong>6 Karten</strong> (und nie mehr als die Handkarten des Verteidigers).</div>
+        <div class="rule-item"><strong>6. Abwehren & Aufnehmen:</strong> Jede Angriffskarte muss mit einer höheren Karte derselben Farbe oder mit einem Trumpf geschlagen werden (Trumpf nur mit höherem Trumpf). Kann oder will der Verteidiger nicht abwehren, nimmt er alle Tischkarten auf und setzt seinen nächsten Angriff aus.</div>
+        <div class="rule-item"><strong>7. Nachziehen:</strong> Nach jedem Zug wird auf 6 Karten aufgefüllt: Zuerst der Hauptangreifer, dann im Uhrzeigersinn der Mitangreifer, ganz zuletzt der Verteidiger. Bei 6 Spielern werden alle 36 Karten direkt verteilt (kein Stapel).</div>
       </div>
     </div>
 
-    <div class="pwa-box">
-      <strong>Hinweis für GitHub Pages &amp; PWA:</strong> Lege beim Hosten auf GitHub Pages bei Bedarf eine <code>manifest.json</code> (mit <code>"name": "Durak Gee Edition"</code> und <code>"display": "standalone"</code>) sowie einen Service Worker <code>sw.js</code> ab.
+    <!-- Design & Unlocks Modal -->
+    <div class="modal-backdrop" id="modal-design">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span class="modal-title">🎨 Tische & Kartenrücken</span>
+          <button class="icon-btn" data-close="modal-design">✕</button>
+        </div>
+        <div class="section-label"><span>Kartentisch-Designs</span></div>
+        <div class="unlock-grid" id="table-unlock-grid"></div>
+
+        <div class="section-label"><span>Kartenrücken</span></div>
+        <div class="unlock-grid" id="back-unlock-grid"></div>
+      </div>
+    </div>
+
+    <!-- Stats & PWA Install Modal -->
+    <div class="modal-backdrop" id="modal-stats">
+      <div class="modal-box">
+        <div class="modal-header">
+          <span class="modal-title">📊 Statistik & Handy-App (PWA)</span>
+          <button class="icon-btn" data-close="modal-stats">✕</button>
+        </div>
+        <div class="stat-grid" id="stats-grid"></div>
+
+        <div class="glass-card" style="margin-top:8px;">
+          <div class="section-label"><span>📲 Als Vollbild-App auf Android installieren</span></div>
+          <p style="font-size:12px; color:#cbd5e1; line-height:1.45; margin-bottom:8px;">
+            1. Lade diese Datei (als <code>index.html</code>) zusammen mit <code>manifest.json</code> und <code>sw.js</code> kostenlos bei <strong>GitHub Pages</strong> oder <strong>Netlify Drop</strong> hoch.<br>
+            2. Öffne den Link auf deinem Smartphone in Chrome / Samsung Internet und tippe auf <strong>„Zum Startbildschirm hinzufügen“</strong>.
+          </p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="btn-install-pwa" class="seg-btn active" style="flex:1; padding:9px;">📲 Jetzt installieren</button>
+            <button id="btn-dl-manifest" class="seg-btn" style="flex:1; padding:9px;">⬇ manifest.json</button>
+            <button id="btn-dl-sw" class="seg-btn" style="flex:1; padding:9px;">⬇ sw.js</button>
+          </div>
+          <div id="pwa-hint" style="font-size:11px; color:#fde047; margin-top:6px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- End of Round Result Modal -->
+    <div class="modal-backdrop" id="modal-result">
+      <div class="modal-box" style="text-align:center;">
+        <div style="font-size:44px; margin-bottom:4px;" id="res-emoji">🏆</div>
+        <h2 class="font-display" style="font-size:24px; color:#fde047; margin-bottom:4px;" id="res-title">SIEG!</h2>
+        <p style="font-size:13px; color:#cbd5e1; margin-bottom:12px;" id="res-subtitle">Du bist nicht der Durak!</p>
+
+        <div class="stat-grid" id="res-stats"></div>
+
+        <div class="glass-card" style="text-align:left;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+            <span id="res-rank-label">Rang: Neuling</span>
+            <span style="color:#4ade80;" id="res-xp-gain">+45 XP</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="res-rank-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+          <button class="seg-btn" id="btn-res-menu" style="padding:13px; font-size:13px;">Hauptmenü</button>
+          <button class="primary-cta" id="btn-res-again" style="padding:13px; font-size:13px; margin:0;">Nochmal spielen</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
+    /* ==========================================================================
+       1. CONSTANTS, RANKS, UNLOCKS & AUDIO ENGINE (WEB AUDIO API)
+       ========================================================================== */
     const SUITS = [
-      { id: "hearts", sym: "♥", red: true },
-      { id: "diamonds", sym: "♦", red: true },
-      { id: "clubs", sym: "♣", red: false },
-      { id: "spades", sym: "♠", red: false }
+      { id: 'spades', symbol: '♠', name: 'Pik', color: 'black' },
+      { id: 'clubs', symbol: '♣', name: 'Kreuz', color: 'black' },
+      { id: 'hearts', symbol: '♥', name: 'Herz', color: 'red' },
+      { id: 'diamonds', symbol: '♦', name: 'Karo', color: 'red' }
     ];
+
     const RANKS = [
-      { v: 6, label: "6" }, { v: 7, label: "7" }, { v: 8, label: "8" },
-      { v: 9, label: "9" }, { v: 10, label: "10" }, { v: 11, label: "B" },
-      { v: 12, label: "D" }, { v: 13, label: "K" }, { v: 14, label: "A" }
+      { val: 6, label: '6' },
+      { val: 7, label: '7' },
+      { val: 8, label: '8' },
+      { val: 9, label: '9' },
+      { val: 10, label: '10' },
+      { val: 11, label: 'B' },
+      { val: 12, label: 'D' },
+      { val: 13, label: 'K' },
+      { val: 14, label: 'A' }
     ];
-    const RANKS_LIST = [
-      { minXp: 0, name: "Neuling" },
-      { minXp: 2500, name: "Hofspieler" },
-      { minXp: 7000, name: "Straßenspieler" },
-      { minXp: 13000, name: "Stammtisch-Ass" },
-      { minXp: 19000, name: "Taktik-Fuchs" },
-      { minXp: 24000, name: "Kartenhai" },
-      { minXp: 27500, name: "Trumpf-Meister" },
-      { minXp: 30000, name: "Durak-Legende (1.000er Ziel)" }
+
+    const CAREER_RANKS = [
+      { name: 'Neuling', icon: '🎴', minXp: 0 },
+      { name: 'Hofspieler', icon: '🎲', minXp: 1500 },
+      { name: 'Straßenspieler', icon: '🃏', minXp: 4000 },
+      { name: 'Stammtisch-Ass', icon: '🍺', minXp: 7500 },
+      { name: 'Taktik-Fuchs', icon: '🦊', minXp: 12000 },
+      { name: 'Kartenhai', icon: '🦈', minXp: 17500 },
+      { name: 'Trumpf-Meister', icon: '⚔️', minXp: 23500 },
+      { name: 'Durak-Großmeister', icon: '👑', minXp: 30000 }
     ];
-    const MAX_XP = 30000;
-    const STORAGE_KEY = "durak_gee_edition_save_v1";
 
-    let saveData = loadSave();
-    let soundOn = true;
-    let game = null;
+    const TABLE_THEMES = [
+      { id: 'green', name: 'Wirtshaus-Grün', reqXp: 0, reqGmWins: 0, desc: 'Klassischer Filztisch', swatch: '#19593e' },
+      { id: 'mahogany', name: 'Mahagoni-Holz', reqXp: 3000, reqGmWins: 0, desc: 'Ab 3.000 XP', swatch: '#5c2718' },
+      { id: 'midnight', name: 'Mitternachts-Lounge', reqXp: 8500, reqGmWins: 0, desc: 'Ab 8.500 XP', swatch: '#1e3a5f' },
+      { id: 'crimson', name: 'Karmesin-Casino', reqXp: 16000, reqGmWins: 0, desc: 'Taktiker-Meilenstein (16.000 XP)', swatch: '#6b1426' },
+      { id: 'onyx', name: 'Schwarzer Onyx & Gold', reqXp: 26000, reqGmWins: 15, desc: '26.000 XP + 15 Großmeister-Siege', swatch: '#141211' }
+    ];
 
-    function loadSave() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { xp: 0, gamesPlayed: 0, wins: 0 };
-    }
+    const CARD_BACKS = [
+      { id: 'blue', cls: 'back-blue', name: 'Klassisch Blau', reqXp: 0, desc: 'Standard-Deck' },
+      { id: 'crimson', cls: 'back-crimson', name: 'Rot-Ornament', reqXp: 2000, desc: 'Ab 2.000 XP' },
+      { id: 'emerald', cls: 'back-emerald', name: 'Smaragd-Geometrie', reqXp: 6500, desc: 'Ab 6.500 XP' },
+      { id: 'cyber', cls: 'back-cyber', name: 'Cyber-Neon', reqXp: 13500, desc: 'Ab 13.500 XP' },
+      { id: 'tsar', cls: 'back-tsar', name: 'Zaren-Gold', reqXp: 22500, desc: 'Ab 22.500 XP' }
+    ];
 
-    function persistSave() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
-      } catch (e) {}
-    }
+    const AI_PROFILES = [
+      { name: 'Mila', avatar: '👩🏼' },
+      { name: 'Viktor', avatar: '🧔🏻' },
+      { name: 'Sascha', avatar: '🧑🏽' },
+      { name: 'Elena', avatar: '👩🏻‍🦰' },
+      { name: 'Boris', avatar: '👨🏻‍🦳' }
+    ];
 
-    function playTone(freq = 440, dur = 0.07) {
-      if (!soundOn) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.value = freq;
-        gain.gain.value = 0.06;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + dur);
-      } catch (e) {}
-    }
+    const AI_QUOTES = {
+      attack: ['Schau mal, ob du das hältst!', 'Nächste Karte!', 'Jetzt wird’s eng…'],
+      defend: ['Kein Problem.', 'Sauber gekontert!', 'Hab ich!'],
+      take: ['Uff, ich nehme auf…', 'Besser als Trümpfe opfern.', 'Na warte!'],
+      bito: ['Alles abgewehrt!', 'Weiter geht’s!'],
+      win: ['Ich bin raus!', 'Geschafft!']
+    };
 
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+    /* Synthesized Web Audio Engine (Zero External Files) */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
       }
-      return a;
-    }
-
-    function createDeck() {
-      const deck = [];
-      for (const s of SUITS) {
-        for (const r of RANKS) {
-          deck.push({ id: s.id + "_" + r.v, suit: s.id, sym: s.sym, red: s.red, rank: r.v, label: r.label });
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
         }
       }
-      return shuffle(deck);
-    }
-
-    function canBeat(atk, def, trump) {
-      if (atk.suit === def.suit) return def.rank > atk.rank;
-      return def.suit === trump;
-    }
-
-    function tableValues() {
-      const vals = new Set();
-      for (const p of game.table) {
-        vals.add(p.attack.rank);
-        if (p.defense) vals.add(p.defense.rank);
+      playCardSlide() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const bufferSize = this.ctx.sampleRate * 0.06;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, now);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        noise.connect(filter).connect(gain).connect(this.ctx.destination);
+        noise.start(now);
       }
+      playCardSnap(isTrump = false) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = isTrump ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(isTrump ? 150 : 240, now);
+        osc.frequency.exponentialRampToValueAtTime(isTrump ? 52 : 85, now + 0.09);
+        gain.gain.setValueAtTime(isTrump ? 0.32 : 0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+        osc.connect(gain).connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+      playWinJingle(victory = true) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const notes = victory ? [523.25, 659.25, 783.99, 1046.5] : [330, 293.66, 246.94, 196];
+        notes.forEach((freq, idx) => {
+          const now = this.ctx.currentTime + idx * 0.11;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain).connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        });
+      }
+    }
+    const sfx = new SoundEngine();
+
+    /* ==========================================================================
+       2. PERSISTENT PROFILE & LOCALSTORAGE STATE
+       ========================================================================== */
+    const STORAGE_KEY = 'durak_gee_edition_save_v1';
+    const defaultProfile = {
+      xp: 0,
+      gamesPlayed: 0,
+      wins: 0,
+      losses: 0,
+      gmWins: 0,
+      streak: 0,
+      bestStreak: 0,
+      cardsDefended: 0,
+      cardsTaken: 0,
+      selectedTable: 'green',
+      selectedBack: 'blue',
+      muted: false
+    };
+
+    let profile = loadProfile();
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultProfile, ...JSON.parse(raw) } : { ...defaultProfile };
+      } catch (e) {
+        return { ...defaultProfile };
+      }
+    }
+    function saveProfile() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      } catch (e) {}
+    }
+
+    function getCurrentCareerRank(xp = profile.xp) {
+      let current = CAREER_RANKS[0];
+      let next = null;
+      for (let i = 0; i < CAREER_RANKS.length; i++) {
+        if (xp >= CAREER_RANKS[i].minXp) {
+          current = CAREER_RANKS[i];
+          next = CAREER_RANKS[i + 1] || null;
+        }
+      }
+      return { current, next };
+    }
+
+    /* ==========================================================================
+       3. SVG CARD ART GENERATOR (CRISP VECTOR GRAPHICS)
+       ========================================================================== */
+    function renderCardSVG(card) {
+      const suit = SUITS.find(s => s.id === card.suit);
+      const isFace = card.val >= 11;
+      const royalGlyph = card.val === 11 ? '♞' : card.val === 12 ? '♛' : card.val === 13 ? '♚' : '★';
+      const fill = suit.color === 'red' ? '#dc2626' : '#0f172a';
+      const accent = suit.color === 'red' ? '#fecaca' : '#e2e8f0';
+
+      if (isFace) {
+        return `
+          <svg viewBox="0 0 80 110" aria-hidden="true">
+            <rect x="10" y="12" width="60" height="86" rx="8" fill="${accent}" opacity="0.45" stroke="${fill}" stroke-width="1.5"/>
+            <text x="40" y="52" text-anchor="middle" font-size="30" fill="${fill}">${royalGlyph}</text>
+            <text x="40" y="82" text-anchor="middle" font-size="24" fill="${fill}">${suit.symbol}</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 80 110" aria-hidden="true">
+          <text x="40" y="67" text-anchor="middle" font-size="44" fill="${fill}">${suit.symbol}</text>
+        </svg>
+      `;
+    }
+
+    function createCardElement(card, extraClass = '') {
+      const suit = SUITS.find(s => s.id === card.suit);
+      const el = document.createElement('div');
+      el.className = `playing-card ${suit.color} ${extraClass}`;
+      el.innerHTML = `
+        <div class="card-corner top-left">
+          <span>${card.label}</span>
+          <span class="suit-mini">${suit.symbol}</span>
+        </div>
+        <div class="card-center-art">${renderCardSVG(card)}</div>
+        <div class="card-corner bottom-right">
+          <span>${card.label}</span>
+          <span class="suit-mini">${suit.symbol}</span>
+        </div>
+      `;
+      return el;
+    }
+
+    function getBackClass() {
+      const found = CARD_BACKS.find(b => b.id === profile.selectedBack);
+      return found ? found.cls : 'back-blue';
+    }
+
+    /* ==========================================================================
+       4. GAME ENGINE: STRICT PODKIDNOY DURAK (2–6 PLAYERS, SOLO & TEAMS)
+       ========================================================================== */
+    const config = {
+      playerCount: 2,
+      teamMode: 'solo', // 'solo' | '2v2' | '2v2v2' | '3v3'
+      aiLevel: 2        // 1: Locker, 2: Taktiker, 3: Großmeister
+    };
+
+    let game = null;
+    let selectedAttackSlot = null;
+    let aiTimer = null;
+    let tutorialState = null;
+
+    /* Cryptographically fair Fisher-Yates shuffle */
+    function buildAndShuffleDeck() {
+      const deck = [];
+      let uid = 0;
+      for (const s of SUITS) {
+        for (const r of RANKS) {
+          deck.push({ id: `${s.id}_${r.val}_${uid++}`, suit: s.id, val: r.val, label: r.label });
+        }
+      }
+      for (let i = deck.length - 1; i > 0; i--) {
+        let j;
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          j = arr[0] % (i + 1);
+        } else {
+          j = Math.floor(Math.random() * (i + 1));
+        }
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    /* Team Assignment:
+       - 4p 2v2: A(0) - B(1) - A(2) - B(3) (Cross-table partners)
+       - 6p 2v2v2: A(0) - B(1) - C(2) - A(3) - B(4) - C(5)
+       - 6p 3v3: A(0) - B(1) - A(2) - B(3) - A(4) - B(5)
+    */
+    function assignTeam(seatIndex, count, mode) {
+      if (mode === 'solo') return null;
+      if (count === 4 && mode === '2v2') return seatIndex % 2;
+      if (count === 6 && mode === '2v2v2') return seatIndex % 3;
+      if (count === 6 && mode === '3v3') return seatIndex % 2;
+      return null;
+    }
+
+    function startNewGame(isTutorial = false) {
+      clearTimeout(aiTimer);
+      selectedAttackSlot = null;
+
+      const count = isTutorial ? 2 : config.playerCount;
+      const teamMode = isTutorial ? 'solo' : config.teamMode;
+      const aiLevel = isTutorial ? 1 : config.aiLevel;
+
+      const deck = buildAndShuffleDeck();
+      const players = [];
+
+      for (let i = 0; i < count; i++) {
+        const isHuman = i === 0;
+        const aiMeta = AI_PROFILES[(i - 1 + AI_PROFILES.length) % AI_PROFILES.length];
+        players.push({
+          id: i,
+          name: isHuman ? 'Du' : aiMeta.name,
+          avatar: isHuman ? '😎' : aiMeta.avatar,
+          isHuman,
+          team: assignTeam(i, count, teamMode),
+          hand: [],
+          finished: false,
+          finishOrder: null,
+          // Fair AI memory: only tracks public info (knownTakenCards, voidSuits)
+          knownCards: [],
+          voidSuits: new Set()
+        });
+      }
+
+      // Deal 6 cards to each player
+      for (let r = 0; r < 6; r++) {
+        for (let p = 0; p < count; p++) {
+          if (deck.length > 0) {
+            players[p].hand.push(deck.pop());
+          }
+        }
+      }
+
+      // Trump card determination:
+      // For 2-5 players: bottom card of remaining deck (index 0) is revealed under the stack.
+      // For 6 players: all 36 cards dealt; last dealt card (players[count-1].hand[5]) reveals trump suit.
+      let trumpCard;
+      if (deck.length > 0) {
+        trumpCard = deck[0];
+      } else {
+        trumpCard = { ...players[count - 1].hand[players[count - 1].hand.length - 1] };
+      }
+
+      // Tutorial deterministic friendly setup if needed
+      if (isTutorial) {
+        setupTutorialHands(players, deck, trumpCard);
+      }
+
+      // Sort human hand nicely (non-trumps by suit/val, trumps on right)
+      sortHand(players[0].hand, trumpCard.suit);
+
+      // Determine starting attacker: lowest trump on hand
+      let starter = 0;
+      let lowestTrump = 99;
+      players.forEach((pl, idx) => {
+        pl.hand.forEach(c => {
+          if (c.suit === trumpCard.suit && c.val < lowestTrump) {
+            lowestTrump = c.val;
+            starter = idx;
+          }
+        });
+      });
+
+      game = {
+        isTutorial,
+        count,
+        teamMode,
+        aiLevel,
+        deck,
+        trumpSuit: trumpCard.suit,
+        trumpCard,
+        bito: [],
+        players,
+        table: [], // [{ attack: card, defense: card|null, attackerId }]
+        attackerId: starter,
+        defenderId: null,
+        coAttackerId: null,
+        activeTurnId: starter,
+        defenderTaking: false,
+        passedSet: new Set(),
+        roundNumber: 1,
+        statsThisGame: { defended: 0, taken: 0 },
+        over: false
+      };
+
+      setupBoutRoles(starter);
+      switchScreen('game-screen');
+      renderAll();
+      sfx.playCardSlide();
+
+      if (isTutorial) {
+        startTutorialFlow();
+      } else {
+        scheduleNextTurn();
+      }
+    }
+
+    function sortHand(hand, trumpSuit) {
+      const suitOrder = { spades: 0, clubs: 1, hearts: 2, diamonds: 3 };
+      hand.sort((a, b) => {
+        const aT = a.suit === trumpSuit ? 1 : 0;
+        const bT = b.suit === trumpSuit ? 1 : 0;
+        if (aT !== bT) return aT - bT;
+        if (a.suit !== b.suit) return suitOrder[a.suit] - suitOrder[b.suit];
+        return a.val - b.val;
+      });
+    }
+
+    /* Active player navigation clockwise */
+    function getNextActivePlayer(fromId, excludeId = null) {
+      const n = game.count;
+      for (let step = 1; step <= n; step++) {
+        const cand = (fromId + step) % n;
+        if (cand !== excludeId && !game.players[cand].finished) {
+          return cand;
+        }
+      }
+      return null;
+    }
+
+    function getPrevActivePlayer(fromId, excludeId = null) {
+      const n = game.count;
+      for (let step = 1; step <= n; step++) {
+        const cand = (fromId - step + n) % n;
+        if (cand !== excludeId && !game.players[cand].finished) {
+          return cand;
+        }
+      }
+      return null;
+    }
+
+    function areTeammates(idA, idB) {
+      if (idA === null || idB === null) return false;
+      const tA = game.players[idA].team;
+      const tB = game.players[idB].team;
+      return tA !== null && tA === tB;
+    }
+
+    /* Setup roles for a bout:
+       - attackerId attacks next active opponent clockwise (defenderId)
+       - Neighbor rule: only direct active neighbors left & right of defender may throw in (never defender's teammate!)
+    */
+    function setupBoutRoles(preferredAttackerId) {
+      let atk = preferredAttackerId;
+      if (game.players[atk].finished) {
+        atk = getNextActivePlayer(atk);
+      }
+
+      // Find next active player clockwise who is NOT a teammate of atk
+      let def = getNextActivePlayer(atk);
+      while (def !== null && areTeammates(atk, def)) {
+        def = getNextActivePlayer(def);
+        if (def === atk) break;
+      }
+
+      game.attackerId = atk;
+      game.defenderId = def;
+
+      // Co-attacker is the direct active neighbor on the OTHER side of the defender (clockwise after defender),
+      // provided they are not atk, not def, and not a teammate of the defender.
+      const rightNeighborOfDef = getNextActivePlayer(def);
+      if (
+        rightNeighborOfDef !== null &&
+        rightNeighborOfDef !== atk &&
+        rightNeighborOfDef !== def &&
+        !areTeammates(rightNeighborOfDef, def)
+      ) {
+        game.coAttackerId = rightNeighborOfDef;
+      } else {
+        game.coAttackerId = null;
+      }
+
+      game.table = [];
+      game.defenderTaking = false;
+      game.passedSet = new Set();
+      game.activeTurnId = atk;
+      selectedAttackSlot = null;
+    }
+
+    /* ==========================================================================
+       5. RULE VALIDATION (PODKIDNOY LIMITS, BEATING, THROW-IN)
+       ========================================================================== */
+    function getMaxBoutCards() {
+      // Rule: As long as Bito is completely empty (before first successful defense), max 5 cards!
+      const baseCap = game.bito.length === 0 ? 5 : 6;
+      const defenderCards = game.players[game.defenderId].hand.length;
+      const undefendedCount = game.table.filter(s => !s.defense).length;
+      // Defender must be able to cover all cards on table
+      return Math.min(baseCap, game.table.length + (defenderCards - undefendedCount));
+    }
+
+    function canBeat(attackCard, defendCard) {
+      if (defendCard.suit === attackCard.suit) {
+        return defendCard.val > attackCard.val;
+      }
+      if (defendCard.suit === game.trumpSuit && attackCard.suit !== game.trumpSuit) {
+        return true;
+      }
+      return false;
+    }
+
+    function getTableValues() {
+      const vals = new Set();
+      game.table.forEach(slot => {
+        vals.add(slot.attack.val);
+        if (slot.defense) vals.add(slot.defense.val);
+      });
       return vals;
     }
 
-    function startNewGame() {
-      const count = Number(document.getElementById("playerCount").value);
-      const aiLevel = document.getElementById("aiLevel").value;
-      const deck = createDeck();
-      const trumpCard = deck[deck.length - 1];
-      const trump = trumpCard.suit;
+    function canPlayerAttackWithCard(playerId, card) {
+      if (game.over) return false;
+      if (playerId !== game.attackerId && playerId !== game.coAttackerId) return false;
+      if (areTeammates(playerId, game.defenderId)) return false;
 
-      const players = [];
-      for (let i = 0; i < count; i++) {
-        players.push({
-          id: i,
-          name: i === 0 ? "Gee (Du)" : "Gegner " + i,
-          isHuman: i === 0,
-          hand: []
-        });
-      }
-      for (let k = 0; k < 6; k++) {
-        for (const p of players) {
-          if (deck.length > 0) p.hand.push(deck.pop());
-        }
+      // First card of the bout must be played by main attacker
+      if (game.table.length === 0) {
+        return playerId === game.attackerId;
       }
 
-      let attackerIdx = 0;
-      let lowestTrump = 99;
-      players.forEach((p, idx) => {
-        p.hand.forEach(c => {
-          if (c.suit === trump && c.rank < lowestTrump) {
-            lowestTrump = c.rank;
-            attackerIdx = idx;
+      // Check card cap (5 in round 1, 6 thereafter, <= defender hand)
+      if (game.table.length >= getMaxBoutCards()) return false;
+
+      // Co-attacker may only throw in after main attacker has initiated and either defense started or main attacker passed
+      if (playerId === game.coAttackerId && !game.passedSet.has(game.attackerId) && game.table.every(s => !s.defense)) {
+        return false;
+      }
+
+      const validVals = getTableValues();
+      return validVals.has(card.val);
+    }
+
+    function getPlayableHumanCards() {
+      const me = game.players[0];
+      if (!me || me.finished || game.over) return new Set();
+      const playable = new Set();
+
+      if (game.defenderId === 0 && !game.defenderTaking) {
+        const openSlots = game.table.filter(s => !s.defense);
+        if (openSlots.length === 0) return playable;
+        const targetSlot = selectedAttackSlot !== null && game.table[selectedAttackSlot] && !game.table[selectedAttackSlot].defense
+          ? game.table[selectedAttackSlot]
+          : openSlots[0];
+
+        me.hand.forEach(c => {
+          // If a specific slot is selected, check against that slot; otherwise check if it beats ANY open slot
+          if (selectedAttackSlot !== null && game.table[selectedAttackSlot] && !game.table[selectedAttackSlot].defense) {
+            if (canBeat(targetSlot.attack, c)) playable.add(c.id);
+          } else {
+            if (openSlots.some(s => canBeat(s.attack, c))) playable.add(c.id);
           }
         });
+      } else if (game.attackerId === 0 || game.coAttackerId === 0) {
+        me.hand.forEach(c => {
+          if (canPlayerAttackWithCard(0, c)) playable.add(c.id);
+        });
+      }
+      return playable;
+    }
+
+    /* ==========================================================================
+       6. ACTIONS: PLAY ATTACK, PLAY DEFENSE, PASS, TAKE, DRAW & WIN CHECK
+       ========================================================================== */
+    function executeAttackCard(playerId, cardId, sourceEl = null) {
+      const player = game.players[playerId];
+      const idx = player.hand.findIndex(c => c.id === cardId);
+      if (idx === -1) return false;
+      const card = player.hand[idx];
+      if (!canPlayerAttackWithCard(playerId, card)) return false;
+
+      player.hand.splice(idx, 1);
+      // Remove from known cards if it was previously picked up
+      player.knownCards = player.knownCards.filter(kc => kc.id !== card.id);
+
+      const slotIndex = game.table.length;
+      game.table.push({ attack: card, defense: null, attackerId: playerId });
+      // Reset passes when a new card is thrown in so others can react
+      game.passedSet.clear();
+
+      sfx.playCardSnap(card.suit === game.trumpSuit);
+      animateCardToSlot(sourceEl || getSeatElement(playerId), slotIndex, card, false);
+
+      renderAll();
+      checkWinCondition();
+      if (!game.over) scheduleNextTurn();
+      return true;
+    }
+
+    function executeDefendCard(playerId, slotIndex, cardId, sourceEl = null) {
+      if (playerId !== game.defenderId || game.defenderTaking) return false;
+      const slot = game.table[slotIndex];
+      if (!slot || slot.defense) return false;
+
+      const player = game.players[playerId];
+      const idx = player.hand.findIndex(c => c.id === cardId);
+      if (idx === -1) return false;
+      const card = player.hand[idx];
+      if (!canBeat(slot.attack, card)) return false;
+
+      player.hand.splice(idx, 1);
+      player.knownCards = player.knownCards.filter(kc => kc.id !== card.id);
+      slot.defense = card;
+
+      if (playerId === 0) game.statsThisGame.defended++;
+      selectedAttackSlot = null;
+      game.passedSet.clear();
+
+      sfx.playCardSnap(card.suit === game.trumpSuit);
+      animateCardToSlot(sourceEl || getSeatElement(playerId), slotIndex, card, true);
+
+      renderAll();
+      checkWinCondition();
+      if (!game.over) scheduleNextTurn();
+      return true;
+    }
+
+    function executeDefenderTake(playerId) {
+      if (playerId !== game.defenderId || game.defenderTaking) return;
+      if (game.table.every(s => !s.defense === false)) return;
+
+      game.defenderTaking = true;
+      game.passedSet.clear();
+      showSpeechBubble(playerId, pickQuote('take'));
+      renderAll();
+      scheduleNextTurn();
+    }
+
+    function executeAttackerPass(playerId) {
+      if (playerId !== game.attackerId && playerId !== game.coAttackerId) return;
+      if (game.table.length === 0) return;
+      // Cannot pass while open attack exists unless defender is taking
+      if (!game.defenderTaking && game.table.some(s => !s.defense)) return;
+
+      game.passedSet.add(playerId);
+      renderAll();
+
+      // Check if all eligible attackers have passed
+      const eligible = [game.attackerId];
+      if (game.coAttackerId !== null && !game.players[game.coAttackerId].finished) {
+        eligible.push(game.coAttackerId);
+      }
+
+      const allPassed = eligible.every(id => game.passedSet.has(id) || game.players[id].finished || !hasAnyAttackableCard(id));
+      if (allPassed) {
+        finishBout();
+      } else {
+        scheduleNextTurn();
+      }
+    }
+
+    function hasAnyAttackableCard(playerId) {
+      return game.players[playerId].hand.some(c => canPlayerAttackWithCard(playerId, c));
+    }
+
+    /* End of Bout: Either Bito (successful defense) or Defender picks up all cards */
+    function finishBout() {
+      clearTimeout(aiTimer);
+      const defPlayer = game.players[game.defenderId];
+
+      if (game.defenderTaking) {
+        // Defender picks up all table cards; AI memory notes these public cards
+        const picked = [];
+        game.table.forEach(s => {
+          picked.push(s.attack);
+          if (s.defense) picked.push(s.defense);
+        });
+        defPlayer.hand.push(...picked);
+        defPlayer.knownCards.push(...picked);
+        if (game.defenderId === 0) {
+          game.statsThisGame.taken += picked.length;
+          sortHand(defPlayer.hand, game.trumpSuit);
+        }
+        sfx.playCardSlide();
+      } else {
+        // Successful defense -> move to Bito
+        game.table.forEach(s => {
+          game.bito.push(s.attack);
+          if (s.defense) game.bito.push(s.defense);
+        });
+        showSpeechBubble(game.defenderId, pickQuote('bito'));
+        sfx.playCardSlide();
+      }
+
+      game.table = [];
+
+      // Exact Draw Order:
+      // 1. Main attacker draws up to 6
+      // 2. Co-attacker (clockwise) draws up to 6
+      // 3. Defender draws last (only if they did NOT take)
+      const drawOrder = [game.attackerId];
+      if (game.coAttackerId !== null && game.coAttackerId !== game.attackerId) {
+        drawOrder.push(game.coAttackerId);
+      }
+      if (!game.defenderTaking) {
+        drawOrder.push(game.defenderId);
+      }
+
+      drawOrder.forEach(pid => {
+        const pl = game.players[pid];
+        while (pl.hand.length < 6 && game.deck.length > 0) {
+          pl.hand.push(game.deck.pop());
+        }
+        if (pid === 0) sortHand(pl.hand, game.trumpSuit);
       });
 
-      const defenderIdx = (attackerIdx + 1) % count;
-      game = {
-        count,
-        aiLevel,
-        deck,
-        trumpCard,
-        trump,
-        players,
-        attackerIdx,
-        defenderIdx,
-        table: [],
-        firstRoundEmptyBito: true,
-        phase: "attack",
-        finished: false
-      };
-      render();
-      runAiIfNeeded();
-    }
+      // Mark players who have 0 cards when deck is empty as finished
+      updateFinishedPlayers();
+      if (checkWinCondition()) return;
 
-    function maxAttackCards() {
-      const defHandLen = game.players[game.defenderIdx].hand.length;
-      const limitByRound = game.firstRoundEmptyBito ? 5 : 6;
-      return Math.min(limitByRound, defHandLen);
-    }
-
-    function openAttacksCount() {
-      return game.table.filter(p => !p.defense).length;
-    }
-
-    function attackWithCard(playerIdx, cardId) {
-      if (game.finished || game.table.length >= maxAttackCards()) return false;
-      const p = game.players[playerIdx];
-      const idx = p.hand.findIndex(c => c.id === cardId);
-      if (idx === -1) return false;
-
-      if (game.table.length > 0) {
-        const vals = tableValues();
-        if (!vals.has(p.hand[idx].rank)) return false;
-      }
-
-      const [card] = p.hand.splice(idx, 1);
-      game.table.push({ attack: card, defense: null });
-      playTone(520, 0.06);
-      checkEliminations();
-      if (!game.finished) runAiIfNeeded();
-      else render();
-      return true;
-    }
-
-    function defendWithCard(playerIdx, cardId) {
-      if (game.finished || playerIdx !== game.defenderIdx) return false;
-      const openIdx = game.table.findIndex(p => !p.defense);
-      if (openIdx === -1) return false;
-      const p = game.players[playerIdx];
-      const idx = p.hand.findIndex(c => c.id === cardId);
-      if (idx === -1) return false;
-
-      const card = p.hand[idx];
-      if (!canBeat(game.table[openIdx].attack, card, game.trump)) return false;
-
-      p.hand.splice(idx, 1);
-      game.table[openIdx].defense = card;
-      playTone(660, 0.07);
-      checkEliminations();
-      if (!game.finished) runAiIfNeeded();
-      else render();
-      return true;
-    }
-
-    function endAttackRound(defendedSuccess) {
-      if (game.finished) return;
-      if (defendedSuccess) {
-        game.firstRoundEmptyBito = false;
-        game.table = [];
-        drawInOrder(true);
-        game.attackerIdx = nextActiveIdx(game.defenderIdx);
+      // Next bout starter:
+      // If defender defended successfully -> defender becomes next attacker.
+      // If defender took cards -> defender loses attack turn, next active player clockwise after defender attacks.
+      let nextAttacker;
+      if (game.defenderTaking) {
+        nextAttacker = getNextActivePlayer(game.defenderId);
       } else {
-        const def = game.players[game.defenderIdx];
-        for (const pair of game.table) {
-          def.hand.push(pair.attack);
-          if (pair.defense) def.hand.push(pair.defense);
-        }
-        game.table = [];
-        drawInOrder(false);
-        game.attackerIdx = nextActiveIdx(game.defenderIdx);
+        nextAttacker = game.players[game.defenderId].finished
+          ? getNextActivePlayer(game.defenderId)
+          : game.defenderId;
       }
-      game.defenderIdx = nextActiveIdx(game.attackerIdx);
-      checkEliminations();
-      render();
-      runAiIfNeeded();
+
+      game.roundNumber++;
+      setupBoutRoles(nextAttacker);
+      renderAll();
+      scheduleNextTurn();
     }
 
-    function nextActiveIdx(fromIdx) {
-      for (let step = 1; step <= game.count; step++) {
-        const cand = (fromIdx + step) % game.count;
-        if (game.players[cand].hand.length > 0 || game.deck.length > 0) return cand;
-      }
-      return 0;
-    }
-
-    function drawInOrder(defenderAlsoDraws) {
-      const order = [];
-      order.push(game.attackerIdx);
-      const coAttacker = nextActiveIdx(game.attackerIdx);
-      if (coAttacker !== game.defenderIdx && !order.includes(coAttacker)) order.push(coAttacker);
-      if (defenderAlsoDraws && !order.includes(game.defenderIdx)) order.push(game.defenderIdx);
-
-      for (const idx of order) {
-        const p = game.players[idx];
-        while (p.hand.length < 6 && game.deck.length > 0) {
-          p.hand.push(game.deck.pop());
-        }
-      }
-    }
-
-    function checkEliminations() {
+    function updateFinishedPlayers() {
       if (game.deck.length > 0) return;
-      const activeWithCards = game.players.filter(p => p.hand.length > 0);
-      if (activeWithCards.length <= 1) {
-        game.finished = true;
-        const durak = activeWithCards[0] || game.players[game.defenderIdx];
-        const humanWon = durak && !durak.isHuman;
-        const mult = game.aiLevel === "grossmeister" ? 36 : game.aiLevel === "taktiker" ? 28 : 22;
-        const gained = humanWon ? mult : Math.round(mult * 0.45);
-        saveData.gamesPlayed += 1;
-        if (humanWon) saveData.wins += 1;
-        saveData.xp = Math.min(MAX_XP, saveData.xp + gained);
-        persistSave();
-        game.endMessage = (humanWon ? "Sieg! +" + gained + " XP · " : "Runde beendet. +" + gained + " XP · ") +
-          (durak ? durak.name + " ist Durak." : "");
-      }
+      let orderCounter = game.players.filter(p => p.finished).length;
+      game.players.forEach(p => {
+        if (!p.finished && p.hand.length === 0) {
+          p.finished = true;
+          p.finishOrder = ++orderCounter;
+          if (p.id !== 0) showSpeechBubble(p.id, pickQuote('win'));
+        }
+      });
     }
 
-    function runAiIfNeeded() {
-      if (!game || game.finished) return;
-      setTimeout(() => {
-        if (!game || game.finished) return;
-        const def = game.players[game.defenderIdx];
-        const openPair = game.table.find(p => !p.defense);
+    function checkWinCondition() {
+      updateFinishedPlayers();
+      if (game.deck.length > 0) return false;
 
-        if (!def.isHuman && openPair) {
-          const valid = def.hand
-            .filter(c => canBeat(openPair.attack, c, game.trump))
-            .sort((a, b) => {
-              const aTr = a.suit === game.trump ? 1 : 0;
-              const bTr = b.suit === game.trump ? 1 : 0;
-              if (aTr !== bTr) return aTr - bTr;
-              return a.rank - b.rank;
-            });
-          const tooCostly = game.aiLevel !== "locker" && valid[0] && valid[0].suit === game.trump && valid[0].rank >= 12 && game.deck.length > 4;
-          if (valid.length > 0 && !tooCostly) {
-            defendWithCard(def.id, valid[0].id);
-          } else {
-            endAttackRound(false);
+      const activePlayers = game.players.filter(p => !p.finished);
+
+      // Team mode win condition: if all remaining active players belong to ONE single team (or 0 left)
+      if (game.teamMode !== 'solo') {
+        const remainingTeams = new Set(activePlayers.map(p => p.team));
+        if (remainingTeams.size <= 1) {
+          const losingTeam = remainingTeams.size === 1 ? [...remainingTeams][0] : null;
+          const humanWon = losingTeam === null || game.players[0].team !== losingTeam;
+          concludeGame(humanWon, losingTeam);
+          return true;
+        }
+      } else {
+        // Solo mode: game ends when <= 1 player still holds cards
+        if (activePlayers.length <= 1) {
+          const durak = activePlayers[0] || null;
+          const humanWon = !durak || durak.id !== 0;
+          concludeGame(humanWon, durak ? durak.id : null);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function concludeGame(humanWon, loserInfo) {
+      game.over = true;
+      clearTimeout(aiTimer);
+
+      // Slower, more challenging XP curve targeting ~1,000 games to reach max progression (30,000 XP)
+      const baseXp = humanWon ? 24 : 6;
+      const aiBonus = humanWon ? game.aiLevel * 7 : 2;
+      const sizeBonus = humanWon ? (game.count - 2) * 3 : 0;
+      const earnedXp = baseXp + aiBonus + sizeBonus;
+
+      profile.gamesPlayed++;
+      profile.xp += earnedXp;
+      profile.cardsDefended += game.statsThisGame.defended;
+      profile.cardsTaken += game.statsThisGame.taken;
+
+      if (humanWon) {
+        profile.wins++;
+        profile.streak++;
+        if (profile.streak > profile.bestStreak) profile.bestStreak = profile.streak;
+        if (game.aiLevel === 3) profile.gmWins++;
+      } else {
+        profile.losses++;
+        profile.streak = 0;
+      }
+      saveProfile();
+      sfx.playWinJingle(humanWon);
+
+      // Populate Result Modal
+      const resEmoji = document.getElementById('res-emoji');
+      const resTitle = document.getElementById('res-title');
+      const resSub = document.getElementById('res-subtitle');
+
+      if (humanWon) {
+        resEmoji.textContent = '🏆';
+        resTitle.textContent = 'SIEG!';
+        if (game.teamMode !== 'solo') {
+          resSub.textContent = 'Dein Team hat gewonnen!';
+        } else {
+          const durakName = loserInfo !== null ? game.players[loserInfo].name : 'Niemand';
+          resSub.textContent = loserInfo !== null ? `${durakName} ist der Durak!` : 'Unentschieden am Tisch!';
+        }
+      } else {
+        resEmoji.textContent = '🃏';
+        resTitle.textContent = 'DURAK!';
+        resSub.textContent = game.teamMode !== 'solo'
+          ? 'Dein Team ist diesmal der Durak.'
+          : 'Du hattest am Ende noch die letzten Karten.';
+      }
+
+      document.getElementById('res-stats').innerHTML = `
+        <div class="stat-box"><div class="stat-val">${game.roundNumber}</div><div class="stat-lbl">Gespielte Runden</div></div>
+        <div class="stat-box"><div class="stat-val">${game.statsThisGame.defended}</div><div class="stat-lbl">Abgewehrte Karten</div></div>
+      `;
+
+      const { current, next } = getCurrentCareerRank(profile.xp);
+      const pct = next ? Math.min(100, Math.round(((profile.xp - current.minXp) / (next.minXp - current.minXp)) * 100)) : 100;
+      document.getElementById('res-rank-label').textContent = `${current.icon} ${current.name}`;
+      document.getElementById('res-xp-gain').textContent = `+${earnedXp} XP`;
+      document.getElementById('res-rank-bar').style.width = `${pct}%`;
+
+      document.getElementById('modal-result').classList.add('active');
+    }
+
+    /* ==========================================================================
+       7. FAIR 3-TIER AI ENGINE (NO CHEATING / STRICT INFO SEPARATION)
+       ========================================================================== */
+    function scheduleNextTurn() {
+      if (!game || game.over || game.isTutorial) return;
+      clearTimeout(aiTimer);
+
+      // Determine whose turn it is right now:
+      // 1. If there are undefended cards and defender hasn't chosen to take -> Defender acts
+      // 2. Otherwise -> Main Attacker acts if they haven't passed and can play, else Co-Attacker, else finishBout
+      const openAttack = game.table.some(s => !s.defense);
+
+      if (openAttack && !game.defenderTaking) {
+        game.activeTurnId = game.defenderId;
+        renderAll();
+        if (game.defenderId !== 0) {
+          aiTimer = setTimeout(() => runAiDefense(game.defenderId), 680);
+        }
+        return;
+      }
+
+      // Attack / Throw-in phase
+      const atkCanPlay = !game.players[game.attackerId].finished &&
+        !game.passedSet.has(game.attackerId) &&
+        (game.table.length === 0 || hasAnyAttackableCard(game.attackerId));
+
+      if (atkCanPlay) {
+        game.activeTurnId = game.attackerId;
+        renderAll();
+        if (game.attackerId !== 0) {
+          aiTimer = setTimeout(() => runAiAttack(game.attackerId, true), 650);
+        }
+        return;
+      }
+
+      const coCanPlay = game.coAttackerId !== null &&
+        !game.players[game.coAttackerId].finished &&
+        !game.passedSet.has(game.coAttackerId) &&
+        hasAnyAttackableCard(game.coAttackerId);
+
+      if (coCanPlay) {
+        game.activeTurnId = game.coAttackerId;
+        renderAll();
+        if (game.coAttackerId !== 0) {
+          aiTimer = setTimeout(() => runAiAttack(game.coAttackerId, false), 650);
+        }
+        return;
+      }
+
+      // Nobody left who can or wants to attack -> End bout automatically
+      aiTimer = setTimeout(() => finishBout(), 520);
+    }
+
+    /* Card Valuation Helper for AI (Lower score = play earlier, Higher = save for endgame) */
+    function evaluateCardStrength(card, trumpSuit, isEndgame, level) {
+      let score = card.val;
+      if (card.suit === trumpSuit) {
+        score += isEndgame ? 18 : 26;
+      }
+      if (level >= 2 && card.val >= 13 && card.suit !== trumpSuit) {
+        score += 4; // Tactician/GM respects Kings & Aces
+      }
+      return score;
+    }
+
+    function runAiAttack(aiId, isMainAttacker) {
+      if (!game || game.over || game.activeTurnId !== aiId) return;
+      const ai = game.players[aiId];
+      const level = game.aiLevel;
+      const isEndgame = game.deck.length <= 4;
+      const defender = game.players[game.defenderId];
+
+      // Initial attack of bout
+      if (game.table.length === 0) {
+        if (ai.hand.length === 0) return;
+        const sorted = [...ai.hand].sort((a, b) =>
+          evaluateCardStrength(a, game.trumpSuit, isEndgame, level) -
+          evaluateCardStrength(b, game.trumpSuit, isEndgame, level)
+        );
+
+        let chosen = sorted[0];
+
+        if (level >= 2) {
+          // Tactician & Grandmaster prefer leading pairs/triples of low non-trumps
+          const counts = {};
+          ai.hand.forEach(c => { counts[c.val] = (counts[c.val] || 0) + 1; });
+          const pairCards = sorted.filter(c => counts[c.val] >= 2 && c.suit !== game.trumpSuit && c.val <= 11);
+          if (pairCards.length > 0) {
+            chosen = pairCards[0];
           }
+        }
+
+        if (level === 3) {
+          // Grandmaster avoids leading cards it knows the defender already picked up (unless draining)
+          const knownIds = new Set(defender.knownCards.map(c => c.id));
+          const nonKnown = sorted.filter(c => !knownIds.has(c.id));
+          if (nonKnown.length > 0 && nonKnown[0].suit !== game.trumpSuit) {
+            chosen = nonKnown[0];
+          }
+        }
+
+        if (Math.random() < 0.25) showSpeechBubble(aiId, pickQuote('attack'));
+        executeAttackCard(aiId, chosen.id);
+        return;
+      }
+
+      // Throw-in phase (Podkidnoy)
+      const candidates = ai.hand.filter(c => canPlayerAttackWithCard(aiId, c));
+      if (candidates.length === 0) {
+        executeAttackerPass(aiId);
+        return;
+      }
+
+      candidates.sort((a, b) =>
+        evaluateCardStrength(a, game.trumpSuit, isEndgame, level) -
+        evaluateCardStrength(b, game.trumpSuit, isEndgame, level)
+      );
+
+      const best = candidates[0];
+      // Level 2 & 3 avoid throwing in high trumps early
+      if (level >= 2 && !isEndgame && best.suit === game.trumpSuit && best.val >= 11) {
+        executeAttackerPass(aiId);
+        return;
+      }
+      // Level 3 avoids throwing high non-trumps (Aces/Kings) when defender is taking unless endgame
+      if (level === 3 && game.defenderTaking && !isEndgame && best.val >= 13) {
+        executeAttackerPass(aiId);
+        return;
+      }
+
+      executeAttackCard(aiId, best.id);
+    }
+
+    function runAiDefense(aiId) {
+      if (!game || game.over || game.defenderId !== aiId) return;
+      const ai = game.players[aiId];
+      const level = game.aiLevel;
+      const isEndgame = game.deck.length <= 4;
+      const openSlots = game.table
+        .map((s, idx) => ({ s, idx }))
+        .filter(item => !item.s.defense);
+
+      if (openSlots.length === 0) return;
+
+      // Simulate covering all open slots greedily from cheapest valid card
+      const tempHand = [...ai.hand];
+      const plan = [];
+      let trumpsUsed = 0;
+
+      for (const item of openSlots) {
+        const validCovers = tempHand.filter(c => canBeat(item.s.attack, c));
+        if (validCovers.length === 0) {
+          // Cannot cover all open attacks -> must take
+          executeDefenderTake(aiId);
           return;
         }
+        validCovers.sort((a, b) =>
+          evaluateCardStrength(a, game.trumpSuit, isEndgame, level) -
+          evaluateCardStrength(b, game.trumpSuit, isEndgame, level)
+        );
+        const pick = validCovers[0];
+        if (pick.suit === game.trumpSuit) trumpsUsed++;
+        plan.push({ slotIdx: item.idx, card: pick });
+        tempHand.splice(tempHand.indexOf(pick), 1);
+      }
 
-        const atk = game.players[game.attackerIdx];
-        if (!atk.isHuman && !openPair) {
-          if (game.table.length > 0 && (game.table.length >= maxAttackCards() || game.aiLevel === "locker")) {
-            endAttackRound(true);
+      // Tactical decision: Should AI take instead of wasting high trumps in early game?
+      if (level >= 2 && !isEndgame) {
+        const highTrumpSpent = plan.some(p => p.card.suit === game.trumpSuit && p.card.val >= 12);
+        const tableSmallAndClean = game.table.length <= 2 && game.table.every(s => s.attack.val >= 10 || s.attack.suit === game.trumpSuit);
+        if ((highTrumpSpent && tableSmallAndClean) || (trumpsUsed >= 2 && ai.hand.length <= 4)) {
+          executeDefenderTake(aiId);
+          return;
+        }
+      }
+
+      // Execute first step of defense plan
+      const step = plan[0];
+      if (Math.random() < 0.22) showSpeechBubble(aiId, pickQuote('defend'));
+      executeDefendCard(aiId, step.slotIdx, step.card.id);
+    }
+
+    function pickQuote(type) {
+      const list = AI_QUOTES[type] || ['…'];
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE STEP-BY-STEP TUTORIAL
+       ========================================================================== */
+    const TUTORIAL_STEPS = [
+      {
+        title: '1. Trumpf & Startspieler',
+        desc: 'Unten unter dem Stapel blitzt die Trumpfkarte hervor. Trümpfe schlagen jede andere Farbe! Wer den niedrigsten Trumpf hat, greift zuerst an.',
+        spotlight: 'deck-cluster'
+      },
+      {
+        title: '2. Erster Angriff (5-Karten-Limit)',
+        desc: 'Solange der Ablagestapel (Bito) noch leer ist, dürfen maximal 5 Karten gelegt werden. Tippe eine deiner hervorgehobenen Karten an, um anzugreifen!',
+        spotlight: 'player-hand-fan'
+      },
+      {
+        title: '3. Abwehren oder Aufnehmen',
+        desc: 'Dein Gegner deckt deine Karte ab. Danach kann er selbst angreifen – du wehrst mit einer höheren Karte derselben Farbe oder einem Trumpf ab.',
+        spotlight: 'battle-grid'
+      },
+      {
+        title: '4. Nachlegen (Podkidnoy)',
+        desc: 'Liegen Karten auf dem Tisch, dürfen nur die direkten Nachbarn des Verteidigers weitere Karten mit gleichem Zahlenwert nachlegen (ab Runde 2 bis zu 6 Karten).',
+        spotlight: 'action-bar'
+      },
+      {
+        title: '5. Nachziehen & Ziel',
+        desc: 'Nach jedem Zug ziehen erst Angreifer, zuletzt der Verteidiger auf 6 Karten auf. Wer am Ende als Einziger noch Karten hat, ist der Durak!',
+        spotlight: null
+      }
+    ];
+
+    function setupTutorialHands(players, deck, trumpCard) {
+      // Ensure human starts with a low trump and playable pair for clear learning
+      const lowTrump = { id: 'tut_t1', suit: trumpCard.suit, val: 6, label: '6' };
+      const c1 = { id: 'tut_c1', suit: 'hearts', val: 7, label: '7' };
+      const c2 = { id: 'tut_c2', suit: 'clubs', val: 7, label: '7' };
+      const c3 = { id: 'tut_c3', suit: 'spades', val: 10, label: '10' };
+      const c4 = { id: 'tut_c4', suit: 'diamonds', val: 12, label: 'D' };
+      const c5 = { id: 'tut_c5', suit: trumpCard.suit, val: 13, label: 'K' };
+      players[0].hand = [c1, c2, c3, c4, lowTrump, c5];
+    }
+
+    function startTutorialFlow() {
+      tutorialState = { step: 0 };
+      document.getElementById('tutorial-overlay').classList.add('active');
+      renderTutorialStep();
+    }
+
+    function renderTutorialStep() {
+      document.querySelectorAll('.tut-spotlight').forEach(el => el.classList.remove('tut-spotlight'));
+      if (!tutorialState) return;
+      const data = TUTORIAL_STEPS[tutorialState.step];
+      document.getElementById('tut-step-tag').textContent = `Schritt ${tutorialState.step + 1} / ${TUTORIAL_STEPS.length}`;
+      document.getElementById('tut-title').textContent = data.title;
+      document.getElementById('tut-desc').textContent = data.desc;
+      document.getElementById('btn-tut-next').textContent =
+        tutorialState.step === TUTORIAL_STEPS.length - 1 ? 'Frei weiterspielen ✓' : 'Weiter →';
+
+      if (data.spotlight) {
+        const target = document.getElementById(data.spotlight);
+        if (target) target.classList.add('tut-spotlight');
+      }
+    }
+
+    function closeTutorial() {
+      tutorialState = null;
+      document.querySelectorAll('.tut-spotlight').forEach(el => el.classList.remove('tut-spotlight'));
+      document.getElementById('tutorial-overlay').classList.remove('active');
+      if (game) {
+        game.isTutorial = false;
+        scheduleNextTurn();
+      }
+    }
+
+    /* ==========================================================================
+       9. HARDWARE-ACCELERATED 60-FPS CARD FLIGHT ANIMATIONS
+       ========================================================================== */
+    function getSeatElement(playerId) {
+      if (playerId === 0) return document.getElementById('player-hand-fan');
+      return document.querySelector(`.opp-seat[data-pid="${playerId}"]`) || document.getElementById('opponents-zone');
+    }
+
+    function animateCardToSlot(fromEl, slotIndex, card, isDefense) {
+      if (!fromEl) return;
+      const slotEl = document.querySelector(`.battle-slot[data-slot="${slotIndex}"]`);
+      if (!slotEl) return;
+
+      const startRect = fromEl.getBoundingClientRect();
+      const endRect = slotEl.getBoundingClientRect();
+
+      const flyLayer = document.getElementById('fly-layer');
+      const ghost = document.createElement('div');
+      ghost.className = 'flying-card';
+      ghost.appendChild(createCardElement(card));
+
+      const startX = startRect.left + startRect.width / 2 - endRect.width / 2;
+      const startY = startRect.top + startRect.height / 2 - endRect.height / 2;
+      const endX = endRect.left + (isDefense ? 11 : 0);
+      const endY = endRect.top + (isDefense ? 11 : 0);
+
+      ghost.style.left = '0px';
+      ghost.style.top = '0px';
+      ghost.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(0.75) rotate(-8deg)`;
+      flyLayer.appendChild(ghost);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ghost.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(1) rotate(${isDefense ? 7 : 0}deg)`;
+        });
+      });
+
+      setTimeout(() => {
+        ghost.remove();
+      }, 360);
+    }
+
+    function showSpeechBubble(playerId, text) {
+      const bubble = document.querySelector(`.opp-seat[data-pid="${playerId}"] .speech-bubble`);
+      if (!bubble) return;
+      bubble.textContent = text;
+      bubble.classList.add('show');
+      clearTimeout(bubble._hideTimer);
+      bubble._hideTimer = setTimeout(() => bubble.classList.remove('show'), 2100);
+    }
+
+    /* ==========================================================================
+       10. UI RENDERING & EVENT BINDINGS
+       ========================================================================== */
+    function switchScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function applySavedCosmetics() {
+      document.body.setAttribute('data-table', profile.selectedTable);
+      sfx.muted = profile.muted;
+      const icon = profile.muted ? '🔇' : '🔊';
+      document.getElementById('btn-sound-menu').textContent = icon;
+      document.getElementById('btn-sound-game').textContent = icon;
+    }
+
+    function renderMenu() {
+      applySavedCosmetics();
+      const { current, next } = getCurrentCareerRank(profile.xp);
+      document.getElementById('menu-rank-pill').textContent = `${current.icon} ${current.name} • ${profile.xp} XP`;
+      document.getElementById('menu-rank-icon').textContent = current.icon;
+      document.getElementById('menu-rank-name').textContent = current.name;
+
+      if (next) {
+        const pct = Math.min(100, Math.round(((profile.xp - current.minXp) / (next.minXp - current.minXp)) * 100));
+        document.getElementById('menu-rank-xp').textContent = `${profile.xp} / ${next.minXp} XP`;
+        document.getElementById('menu-rank-bar').style.width = `${pct}%`;
+        document.getElementById('menu-next-unlock').textContent = `Nächster Rang: ${next.name} (${next.minXp} XP)`;
+      } else {
+        document.getElementById('menu-rank-xp').textContent = `${profile.xp} XP (Max)`;
+        document.getElementById('menu-rank-bar').style.width = '100%';
+        document.getElementById('menu-next-unlock').textContent = 'Höchster Rang erreicht!';
+      }
+
+      // Team options visibility for 4 and 6 players
+      const teamWrap = document.getElementById('team-mode-wrap');
+      const teamRow = document.getElementById('team-mode-row');
+      const deckNote = document.getElementById('deck-note');
+
+      deckNote.textContent = config.playerCount === 6
+        ? 'Alle 36 Karten verteilt (kein Stapel)'
+        : '36 Karten mit Nachziehstapel';
+
+      if (config.playerCount === 4) {
+        teamWrap.style.display = 'block';
+        teamRow.className = 'segmented-row cols-2';
+        teamRow.innerHTML = `
+          <button class="seg-btn ${config.teamMode === 'solo' ? 'active' : ''}" data-tmode="solo">
+            <span>Solo</span><span class="sub">Jeder gegen Jeden</span>
+          </button>
+          <button class="seg-btn ${config.teamMode === '2v2' ? 'active' : ''}" data-tmode="2v2">
+            <span>2vs2 Team</span><span class="sub">Überkreuz (A-B-A-B)</span>
+          </button>
+        `;
+      } else if (config.playerCount === 6) {
+        teamWrap.style.display = 'block';
+        teamRow.className = 'segmented-row cols-3';
+        teamRow.innerHTML = `
+          <button class="seg-btn ${config.teamMode === 'solo' ? 'active' : ''}" data-tmode="solo">
+            <span>Solo</span><span class="sub">6er Free-for-All</span>
+          </button>
+          <button class="seg-btn ${config.teamMode === '2v2v2' ? 'active' : ''}" data-tmode="2v2v2">
+            <span>2vs2vs2</span><span class="sub">A-B-C-A-B-C</span>
+          </button>
+          <button class="seg-btn ${config.teamMode === '3v3' ? 'active' : ''}" data-tmode="3v3">
+            <span>3vs3 Team</span><span class="sub">A-B-A-B-A-B</span>
+          </button>
+        `;
+      } else {
+        teamWrap.style.display = 'none';
+        config.teamMode = 'solo';
+      }
+
+      teamRow.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          config.teamMode = btn.dataset.tmode;
+          renderMenu();
+        });
+      });
+    }
+
+    function renderAll() {
+      if (!game) return;
+      const aiNames = { 1: 'Locker', 2: 'Taktiker', 3: 'Großmeister' };
+      const modeText = game.teamMode === 'solo' ? `${game.count}P Solo` : `${game.teamMode}`;
+      document.getElementById('game-mode-badge').textContent = `${modeText} • ${aiNames[game.aiLevel]}`;
+
+      // 1. Render Opponents (clockwise order starting left of human)
+      const oppZone = document.getElementById('opponents-zone');
+      oppZone.innerHTML = '';
+      for (let i = 1; i < game.count; i++) {
+        const pl = game.players[i];
+        const isAtk = pl.id === game.attackerId;
+        const isDef = pl.id === game.defenderId;
+        const isCo = pl.id === game.coAttackerId;
+
+        let roleText = 'Wartet';
+        let roleCls = 'role-wait';
+        if (pl.finished) { roleText = 'Fertig ✓'; roleCls = 'role-out'; }
+        else if (isDef) { roleText = game.defenderTaking ? 'Nimmt auf' : 'Verteidigt'; roleCls = 'role-def'; }
+        else if (isAtk) { roleText = 'Angreifer'; roleCls = 'role-atk'; }
+        else if (isCo) { roleText = 'Nachleger'; roleCls = 'role-co'; }
+
+        const teamRing = pl.team !== null ? `team-ring-${pl.team}` : '';
+        const seat = document.createElement('div');
+        seat.className = `opp-seat ${isAtk ? 'is-attacker' : ''} ${isDef ? 'is-defender' : ''} ${pl.finished ? 'is-finished' : ''}`;
+        seat.dataset.pid = pl.id;
+        seat.innerHTML = `
+          <div class="speech-bubble"></div>
+          <div class="opp-avatar-wrap ${teamRing}">
+            <span>${pl.avatar}</span>
+            <span class="opp-card-count">${pl.hand.length}</span>
+          </div>
+          <div class="opp-name">${pl.name}${pl.team !== null ? ` (T${pl.team + 1})` : ''}</div>
+          <div class="opp-role ${roleCls}">${roleText}</div>
+        `;
+        oppZone.appendChild(seat);
+      }
+
+      // 2. Render Deck, Trump & Bito
+      const trumpObj = SUITS.find(s => s.id === game.trumpSuit);
+      const trumpIcon = document.getElementById('trump-suit-icon');
+      trumpIcon.textContent = trumpObj.symbol;
+      trumpIcon.style.color = trumpObj.color === 'red' ? '#f87171' : '#f8fafc';
+
+      const deckStack = document.getElementById('deck-stack');
+      const trumpUnder = document.getElementById('trump-under-card');
+      const deckBackVis = document.getElementById('deck-back-visual');
+      deckBackVis.className = `card-back ${getBackClass()}`;
+
+      if (game.deck.length > 0) {
+        deckStack.style.opacity = '1';
+        document.getElementById('deck-count-text').textContent = game.deck.length;
+        trumpUnder.innerHTML = '';
+        trumpUnder.appendChild(createCardElement(game.trumpCard));
+        trumpUnder.style.opacity = game.deck.length >= 1 ? '1' : '0.35';
+      } else {
+        deckStack.style.opacity = '0.22';
+        document.getElementById('deck-count-text').textContent = '0';
+        trumpUnder.innerHTML = '';
+        trumpUnder.appendChild(createCardElement(game.trumpCard));
+        trumpUnder.style.opacity = '0.35';
+      }
+      document.getElementById('bito-count').textContent = game.bito.length;
+
+      // 3. Status Banner & Round Limit
+      const statusEl = document.getElementById('status-banner');
+      const atkName = game.players[game.attackerId].name;
+      const defName = game.players[game.defenderId].name;
+
+      if (game.defenderId === 0) {
+        statusEl.textContent = game.defenderTaking
+          ? 'Du nimmst die Karten auf – Gegner legen noch nach…'
+          : `Du verteidigst gegen ${atkName}! Wähle eine Abwehrkarte.`;
+      } else if (game.attackerId === 0) {
+        statusEl.textContent = game.table.length === 0
+          ? `Dein Angriff gegen ${defName}! Spiele eine Karte.`
+          : `Du greifst ${defName} an – nachlegen oder Bito drücken.`;
+      } else if (game.coAttackerId === 0) {
+        statusEl.textContent = `Du bist Nachleger gegen ${defName} (gleiche Zahlenwerte).`;
+      } else {
+        statusEl.textContent = `${atkName} greift ${defName} an…`;
+      }
+
+      const maxCap = getMaxBoutCards();
+      document.getElementById('round-limit-label').textContent =
+        game.bito.length === 0 ? `Runde 1: Max. ${maxCap} Karten` : `Max. ${maxCap} Karten`;
+
+      const myTeamTag = game.players[0].team !== null ? ` • Team ${game.players[0].team + 1}` : '';
+      document.getElementById('player-role-label').textContent =
+        game.players[0].finished ? 'Fertig! Du schaust zu' : `Du (${game.players[0].hand.length} Karten${myTeamTag})`;
+
+      // 4. Render 6 Battle Slots
+      const grid = document.getElementById('battle-grid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const slotData = game.table[i];
+        const slotEl = document.createElement('div');
+        slotEl.className = 'battle-slot';
+        slotEl.dataset.slot = i;
+
+        if (slotData) {
+          const atkWrap = document.createElement('div');
+          atkWrap.className = 'slot-attack-card';
+          atkWrap.appendChild(createCardElement(slotData.attack));
+          slotEl.appendChild(atkWrap);
+
+          if (slotData.defense) {
+            const defWrap = document.createElement('div');
+            defWrap.className = 'slot-defend-card';
+            defWrap.appendChild(createCardElement(slotData.defense));
+            slotEl.appendChild(defWrap);
+          } else if (game.defenderId === 0 && !game.defenderTaking) {
+            slotEl.classList.add('open-attack');
+            if (selectedAttackSlot === i) slotEl.classList.add('selected-target');
+            slotEl.addEventListener('click', () => {
+              selectedAttackSlot = selectedAttackSlot === i ? null : i;
+              renderAll();
+            });
+          }
+        }
+        grid.appendChild(slotEl);
+      }
+
+      // 5. Render Curved Human Hand Fan
+      renderHumanHand();
+
+      // 6. Action Buttons State
+      const btnPrim = document.getElementById('btn-primary-action');
+      const btnSec = document.getElementById('btn-secondary-action');
+
+      const amAttacker = game.attackerId === 0 || game.coAttackerId === 0;
+      const amDefender = game.defenderId === 0;
+      const hasOpenAttack = game.table.some(s => !s.defense);
+
+      if (amDefender && !game.players[0].finished) {
+        btnPrim.className = 'action-btn btn-bito';
+        btnPrim.textContent = 'Abwehr läuft…';
+        btnPrim.disabled = true;
+
+        btnSec.className = 'action-btn btn-take';
+        btnSec.textContent = 'Aufnehmen';
+        btnSec.disabled = !hasOpenAttack || game.defenderTaking;
+      } else if (amAttacker && !game.players[0].finished) {
+        btnPrim.className = game.defenderTaking ? 'action-btn btn-pass' : 'action-btn btn-bito';
+        btnPrim.textContent = game.defenderTaking ? 'Fertig mit Nachlegen' : 'Zug beenden (Bito)';
+        btnPrim.disabled = game.table.length === 0 || (!game.defenderTaking && hasOpenAttack) || game.passedSet.has(0);
+
+        btnSec.className = 'action-btn btn-pass';
+        btnSec.textContent = game.passedSet.has(0) ? 'Gepasst ✓' : 'Passen';
+        btnSec.disabled = game.table.length === 0 || (!game.defenderTaking && hasOpenAttack) || game.passedSet.has(0);
+      } else {
+        btnPrim.textContent = 'Zug beenden';
+        btnPrim.disabled = true;
+        btnSec.textContent = 'Aufnehmen';
+        btnSec.disabled = true;
+      }
+    }
+
+    function renderHumanHand() {
+      const fan = document.getElementById('player-hand-fan');
+      fan.innerHTML = '';
+      const hand = game.players[0].hand;
+      const count = hand.length;
+      if (count === 0) return;
+
+      const playableIds = getPlayableHumanCards();
+      const maxSpreadAngle = Math.min(34, count * 4.2);
+      const stepAngle = count > 1 ? maxSpreadAngle / (count - 1) : 0;
+      const startAngle = -maxSpreadAngle / 2;
+
+      const containerW = fan.clientWidth || 340;
+      const maxOffset = Math.min(containerW * 0.4, count * 21);
+      const stepX = count > 1 ? (maxOffset * 2) / (count - 1) : 0;
+      const startX = -maxOffset;
+
+      hand.forEach((card, idx) => {
+        const isPlayable = playableIds.has(card.id);
+        const angle = startAngle + idx * stepAngle;
+        const offsetX = startX + idx * stepX;
+        const liftY = isPlayable ? -12 : 0;
+
+        const wrap = document.createElement('div');
+        wrap.className = `hand-card-wrap ${isPlayable ? 'playable' : (playableIds.size > 0 ? 'dimmed' : '')}`;
+        wrap.style.zIndex = idx + 10;
+        wrap.style.transform = `translate3d(${offsetX}px, ${liftY}px, 0) rotate(${angle}deg)`;
+        wrap.appendChild(createCardElement(card));
+
+        wrap.addEventListener('click', () => handleHumanCardClick(card, wrap));
+        fan.appendChild(wrap);
+      });
+    }
+
+    function handleHumanCardClick(card, cardEl) {
+      if (!game || game.over) return;
+
+      if (game.defenderId === 0 && !game.defenderTaking) {
+        const openSlots = game.table
+          .map((s, idx) => ({ s, idx }))
+          .filter(item => !item.s.defense);
+        if (openSlots.length === 0) return;
+
+        // If user selected a specific attack slot, try that first
+        if (selectedAttackSlot !== null && game.table[selectedAttackSlot] && !game.table[selectedAttackSlot].defense) {
+          if (canBeat(game.table[selectedAttackSlot].attack, card)) {
+            executeDefendCard(0, selectedAttackSlot, card.id, cardEl);
             return;
           }
-          const vals = tableValues();
-          const candidates = atk.hand
-            .filter(c => game.table.length === 0 || vals.has(c.rank))
-            .sort((a, b) => {
-              const aTr = a.suit === game.trump ? 1 : 0;
-              const bTr = b.suit === game.trump ? 1 : 0;
-              if (aTr !== bTr) return aTr - bTr;
-              return a.rank - b.rank;
-            });
-          const safe = game.aiLevel === "locker"
-            ? candidates[0]
-            : candidates.find(c => c.suit !== game.trump || game.deck.length === 0 || game.table.length === 0);
-
-          if (safe && game.table.length < maxAttackCards()) {
-            attackWithCard(atk.id, safe.id);
-          } else if (game.table.length > 0) {
-            endAttackRound(true);
+        }
+        // Otherwise cover the first open attack card that this card can beat
+        const matchingSlot = openSlots.find(item => canBeat(item.s.attack, card));
+        if (matchingSlot) {
+          executeDefendCard(0, matchingSlot.idx, card.id, cardEl);
+        }
+      } else if (game.attackerId === 0 || game.coAttackerId === 0) {
+        if (canPlayerAttackWithCard(0, card)) {
+          executeAttackCard(0, card.id, cardEl);
+          if (tutorialState && tutorialState.step === 1) {
+            tutorialState.step = 2;
+            renderTutorialStep();
           }
         }
-      }, 260);
+      }
     }
 
-    function getRankName(xp) {
-      let current = RANKS_LIST[0].name;
-      for (const r of RANKS_LIST) {
-        if (xp >= r.minXp) current = r.name;
-      }
-      return current;
-    }
-
-    function render() {
-      const rankName = getRankName(saveData.xp);
-      const pct = Math.min(100, (saveData.xp / MAX_XP) * 100);
-      document.getElementById("rankSummary").textContent =
-        "Rang: " + rankName + " · " + saveData.xp + " / " + MAX_XP + " XP · Siege: " + saveData.wins + "/" + saveData.gamesPlayed;
-      document.getElementById("xpBar").style.width = pct + "%";
-
-      const oppEl = document.getElementById("opponents");
-      oppEl.innerHTML = "";
-      if (!game) return;
-
-      game.players.filter(p => !p.isHuman).forEach(p => {
-        const div = document.createElement("div");
-        div.className = "opp-card" + (p.id === game.attackerIdx || p.id === game.defenderIdx ? " active" : "");
-        const role = p.id === game.defenderIdx ? " (Verteidigt)" : p.id === game.attackerIdx ? " (Greift an)" : "";
-        div.innerHTML = "<strong>" + p.name + "</strong>" + role + "<br>Karten: " + p.hand.length;
-        oppEl.appendChild(div);
-      });
-
-      document.getElementById("deckInfo").textContent =
-        "Trumpf: " + game.trumpCard.sym + " (" + game.trumpCard.label + ") · Stapel: " + game.deck.length +
-        " · Limit: " + maxAttackCards() + " Karten";
-
-      const openPair = game.table.find(p => !p.defense);
-      if (game.finished) {
-        document.getElementById("statusText").textContent = game.endMessage;
-      } else if (game.defenderIdx === 0 && openPair) {
-        document.getElementById("statusText").textContent = "Du verteidigst gegen " + openPair.attack.label + openPair.attack.sym;
-      } else if (game.attackerIdx === 0 || (game.table.length > 0 && game.defenderIdx !== 0)) {
-        document.getElementById("statusText").textContent = "Am Zug: Angreifen / Nachlegen";
-      } else {
-        document.getElementById("statusText").textContent = "Gegner am Zug...";
-      }
-
-      const slots = document.getElementById("tableSlots");
-      slots.innerHTML = "";
-      game.table.forEach(pair => {
-        const box = document.createElement("div");
-        box.className = "pair";
-        box.appendChild(makeCardEl(pair.attack, false));
-        if (pair.defense) box.appendChild(makeCardEl(pair.defense, false));
-        slots.appendChild(box);
-      });
-
-      const human = game.players[0];
-      const handEl = document.getElementById("playerHand");
-      handEl.innerHTML = "";
-      const vals = tableValues();
-
-      human.hand.forEach(card => {
-        let playable = false;
-        if (!game.finished) {
-          if (game.defenderIdx === 0 && openPair) {
-            playable = canBeat(openPair.attack, card, game.trump);
-          } else if ((game.attackerIdx === 0 || (game.table.length > 0 && game.defenderIdx !== 0)) && game.table.length < maxAttackCards()) {
-            playable = game.table.length === 0 || vals.has(card.rank);
-          }
-        }
-        const el = makeCardEl(card, playable);
-        if (playable) {
-          el.addEventListener("click", () => {
-            if (game.defenderIdx === 0 && openPair) {
-              defendWithCard(0, card.id);
-            } else {
-              attackWithCard(0, card.id);
-            }
+    /* ==========================================================================
+       11. DESIGN UNLOCKS, STATS & PWA MANIFEST/SW DOWNLOADERS
+       ========================================================================== */
+    function renderDesignModal() {
+      const tGrid = document.getElementById('table-unlock-grid');
+      tGrid.innerHTML = '';
+      TABLE_THEMES.forEach(t => {
+        const unlocked = profile.xp >= t.reqXp && profile.gmWins >= t.reqGmWins;
+        const equipped = profile.selectedTable === t.id;
+        const card = document.createElement('div');
+        card.className = `unlock-card ${equipped ? 'equipped' : ''} ${!unlocked ? 'locked' : ''}`;
+        card.innerHTML = `
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="width:20px; height:20px; border-radius:6px; background:${t.swatch}; border:1px solid #fff;"></span>
+            <strong style="font-size:12px;">${t.name}</strong>
+          </div>
+          <div style="font-size:10px; color:#94a3b8;">${unlocked ? (equipped ? '✓ Aktiv' : 'Freigeschaltet') : `🔒 ${t.desc}`}</div>
+        `;
+        if (unlocked) {
+          card.addEventListener('click', () => {
+            profile.selectedTable = t.id;
+            saveProfile();
+            applySavedCosmetics();
+            renderDesignModal();
           });
         }
-        handEl.appendChild(el);
+        tGrid.appendChild(card);
       });
 
-      const canEndAttack = !game.finished && game.table.length > 0 && !openPair &&
-        (game.attackerIdx === 0 || game.defenderIdx !== 0);
-      const canTake = !game.finished && game.defenderIdx === 0 && Boolean(openPair);
-      document.getElementById("endTurnBtn").disabled = !canEndAttack;
-      document.getElementById("takeBtn").disabled = !canTake;
+      const bGrid = document.getElementById('back-unlock-grid');
+      bGrid.innerHTML = '';
+      CARD_BACKS.forEach(b => {
+        const unlocked = profile.xp >= b.reqXp;
+        const equipped = profile.selectedBack === b.id;
+        const card = document.createElement('div');
+        card.className = `unlock-card ${equipped ? 'equipped' : ''} ${!unlocked ? 'locked' : ''}`;
+        card.innerHTML = `
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="card-back ${b.cls}" style="width:18px; height:25px; border-width:1px;"></div>
+            <strong style="font-size:12px;">${b.name}</strong>
+          </div>
+          <div style="font-size:10px; color:#94a3b8;">${unlocked ? (equipped ? '✓ Aktiv' : 'Freigeschaltet') : `🔒 ${b.desc}`}</div>
+        `;
+        if (unlocked) {
+          card.addEventListener('click', () => {
+            profile.selectedBack = b.id;
+            saveProfile();
+            renderDesignModal();
+          });
+        }
+        bGrid.appendChild(card);
+      });
     }
 
-    function makeCardEl(card, playable) {
-      const div = document.createElement("div");
-      div.className = "card" + (card.red ? " red" : "") + (playable ? " playable" : "");
-      div.innerHTML = "<span>" + card.label + card.sym + "</span><span class=\"card-center\">" + card.sym + "</span><span>" + card.label + card.sym + "</span>";
-      return div;
+    function renderStatsModal() {
+      const winRate = profile.gamesPlayed > 0 ? Math.round((profile.wins / profile.gamesPlayed) * 100) : 0;
+      document.getElementById('stats-grid').innerHTML = `
+        <div class="stat-box"><div class="stat-val">${profile.wins} / ${profile.gamesPlayed}</div><div class="stat-lbl">Siege / Partien (${winRate}%)</div></div>
+        <div class="stat-box"><div class="stat-val">${profile.bestStreak}</div><div class="stat-lbl">Beste Siegesserie</div></div>
+        <div class="stat-box"><div class="stat-val">${profile.gmWins}</div><div class="stat-lbl">Großmeister-Siege</div></div>
+        <div class="stat-box"><div class="stat-val">${profile.cardsDefended}</div><div class="stat-lbl">Abgewehrte Karten</div></div>
+      `;
     }
 
-    document.getElementById("newGameBtn").addEventListener("click", startNewGame);
-    document.getElementById("endTurnBtn").addEventListener("click", () => endAttackRound(true));
-    document.getElementById("takeBtn").addEventListener("click", () => endAttackRound(false));
-    document.getElementById("soundBtn").addEventListener("click", () => {
-      soundOn = !soundOn;
-      document.getElementById("soundBtn").textContent = "Ton: " + (soundOn ? "An" : "Aus");
+    /* PWA Install Prompt & Helper File Downloads */
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
     });
 
-    startNewGame();
+    function triggerDownload(filename, content, type = 'text/plain') {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    const MANIFEST_CONTENT = JSON.stringify({
+      name: "DURAK GEE EDITION — Podkidnoy High-End Edition",
+      short_name: "Durak Gee",
+      start_url: "./index.html",
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#061b12",
+      theme_color: "#0b1f17",
+      icons: [
+        { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+        { src: "icon-512.png", sizes: "512x512", type: "image/png" }
+      ]
+    }, null, 2);
+
+    const SW_CONTENT = `const CACHE = 'durak-gee-offline-v1';
+const ASSETS = ['./', './index.html', './manifest.json'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))));
+self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));`;
+
+    /* ==========================================================================
+       12. WIRE ALL EVENT LISTENERS
+       ========================================================================== */
+    document.querySelectorAll('#player-count-row .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#player-count-row .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        config.playerCount = Number(btn.dataset.count);
+        renderMenu();
+      });
+    });
+
+    document.querySelectorAll('#ai-level-row .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#ai-level-row .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        config.aiLevel = Number(btn.dataset.ai);
+      });
+    });
+
+    document.getElementById('btn-start-game').addEventListener('click', () => startNewGame(false));
+    document.getElementById('btn-start-tutorial').addEventListener('click', () => startNewGame(true));
+
+    document.getElementById('btn-back-menu').addEventListener('click', () => {
+      clearTimeout(aiTimer);
+      closeTutorial();
+      switchScreen('menu-screen');
+      renderMenu();
+    });
+
+    function toggleMute() {
+      profile.muted = !profile.muted;
+      saveProfile();
+      applySavedCosmetics();
+    }
+    document.getElementById('btn-sound-menu').addEventListener('click', toggleMute);
+    document.getElementById('btn-sound-game').addEventListener('click', toggleMute);
+
+    document.getElementById('btn-rules-menu').addEventListener('click', () => document.getElementById('modal-rules').classList.add('active'));
+    document.getElementById('btn-rules-game').addEventListener('click', () => document.getElementById('modal-rules').classList.add('active'));
+
+    document.getElementById('btn-open-design').addEventListener('click', () => {
+      renderDesignModal();
+      document.getElementById('modal-design').classList.add('active');
+    });
+
+    document.getElementById('btn-open-stats').addEventListener('click', () => {
+      renderStatsModal();
+      document.getElementById('modal-stats').classList.add('active');
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.close).classList.remove('active');
+      });
+    });
+
+    document.getElementById('btn-primary-action').addEventListener('click', () => executeAttackerPass(0));
+    document.getElementById('btn-secondary-action').addEventListener('click', () => {
+      if (game.defenderId === 0) executeDefenderTake(0);
+      else executeAttackerPass(0);
+    });
+
+    document.getElementById('btn-tut-next').addEventListener('click', () => {
+      if (!tutorialState) return;
+      if (tutorialState.step < TUTORIAL_STEPS.length - 1) {
+        tutorialState.step++;
+        renderTutorialStep();
+      } else {
+        closeTutorial();
+      }
+    });
+    document.getElementById('btn-exit-tutorial').addEventListener('click', closeTutorial);
+
+    document.getElementById('btn-res-menu').addEventListener('click', () => {
+      document.getElementById('modal-result').classList.remove('active');
+      switchScreen('menu-screen');
+      renderMenu();
+    });
+    document.getElementById('btn-res-again').addEventListener('click', () => {
+      document.getElementById('modal-result').classList.remove('active');
+      startNewGame(false);
+    });
+
+    document.getElementById('btn-install-pwa').addEventListener('click', async () => {
+      const hint = document.getElementById('pwa-hint');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        hint.textContent = 'Tipp: Öffne die gehostete Seite in Chrome / Samsung Internet und tippe im Browser-Menü auf „Zum Startbildschirm hinzufügen“.';
+      }
+    });
+    document.getElementById('btn-dl-manifest').addEventListener('click', () => triggerDownload('manifest.json', MANIFEST_CONTENT, 'application/json'));
+    document.getElementById('btn-dl-sw').addEventListener('click', () => triggerDownload('sw.js', SW_CONTENT, 'application/javascript'));
+
+    window.addEventListener('resize', () => {
+      if (game && document.getElementById('game-screen').classList.contains('active')) {
+        renderHumanHand();
+      }
+    });
+
+    // Initial boot
+    renderMenu();
   </script>
 </body>
 </html>
